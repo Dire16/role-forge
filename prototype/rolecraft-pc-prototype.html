@@ -1,0 +1,4063 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>岗位智造</title>
+<style>
+/* =========================================================================
+   RoleCraft V3.0 · Clean Baize Enterprise UI + J.A.R.V.I.S. Holographic 3D
+   ========================================================================= */
+:root {
+  --bz-bg-canvas: #f7f8fa;
+  --bz-bg-surface: #ffffff;
+  --bz-bg-subtle: #f3f4f6;
+  --bz-bg-hover: #f8fafc;
+  --bz-border: #e5e7eb;
+  --bz-border-strong: #d1d5db;
+  --bz-text-primary: #0f172a;
+  --bz-text-secondary: #475569;
+  --bz-text-muted: #64748b;
+  --bz-text-subtle: #94a3b8;
+  --bz-accent: #1d4ed8;
+  --bz-accent-hover: #1e40af;
+  --bz-accent-soft: #eff6ff;
+  --bz-accent-border: #bfdbfe;
+  --bz-shadow-xs: 0 1px 2px rgba(15, 23, 42, 0.04);
+  --bz-shadow-sm: 0 4px 12px -2px rgba(15, 23, 42, 0.06);
+  --bz-shadow-lg: 0 16px 40px -8px rgba(15, 23, 42, 0.14);
+
+  --ok: #15803d;
+  --ok-bg: #ecfdf3;
+  --ok-border: #bbf7d0;
+  --warn: #b45309;
+  --warn-bg: #fffbeb;
+  --warn-border: #fde68a;
+  --danger: #b91c1c;
+  --danger-bg: #fef2f2;
+  --danger-border: #fecaca;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; -webkit-font-smoothing: antialiased; }
+
+html, body {
+  height: 100%;
+  font-family: -apple-system, BlinkMacSystemFont, "Inter", "SF Pro Text", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+  font-size: 13px;
+  line-height: 1.55;
+  color: var(--bz-text-primary);
+  background: var(--bz-bg-canvas);
+  overflow: hidden;
+}
+
+button, input, textarea, select { font-family: inherit; color: inherit; }
+.num { font-variant-numeric: tabular-nums; }
+
+/* =========================================================================
+   App Shell (Clean Baize Frame)
+   ========================================================================= */
+.app-shell {
+  height: 100vh;
+  max-width: 1680px;
+  margin: 0 auto;
+  padding: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.glass-bar {
+  height: 52px;
+  background: var(--bz-bg-surface);
+  border: 1px solid var(--bz-border);
+  border-radius: 12px;
+  padding: 0 18px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-shrink: 0;
+  box-shadow: var(--bz-shadow-xs);
+  position: relative;
+  z-index: 30;
+}
+
+.brand-wrap { display: flex; align-items: center; gap: 10px; cursor: pointer; }
+.brand-badge {
+  width: 30px; height: 30px; border-radius: 8px;
+  background: var(--bz-accent);
+  color: #ffffff; font-weight: 600; font-size: 14px;
+  display: inline-flex; align-items: center; justify-content: center;
+}
+.brand-title { font-size: 15px; font-weight: 600; color: var(--bz-text-primary); letter-spacing: -0.02em; }
+
+.topbar-actions { display: flex; align-items: center; gap: 10px; }
+
+.glass-pill {
+  background: var(--bz-bg-surface);
+  border: 1px solid var(--bz-border);
+  border-radius: 9px;
+  padding: 4px 10px;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  cursor: pointer;
+}
+.glass-pill:hover { border-color: var(--bz-border-strong); background: var(--bz-bg-hover); }
+
+.account-dropdown {
+  position: absolute; right: 0; top: 44px; width: 256px;
+  background: #ffffff; border: 1px solid var(--bz-border);
+  border-radius: 12px; box-shadow: var(--bz-shadow-lg); padding: 8px; z-index: 50;
+}
+
+.shell-body { flex: 1; min-height: 0; display: flex; gap: 12px; }
+
+/* Ultra-clean Left Navigation Rail (Zero badges, zero footer clutter) */
+.glass-panel {
+  width: 192px;
+  flex-shrink: 0;
+  background: var(--bz-bg-surface);
+  border: 1px solid var(--bz-border);
+  border-radius: 12px;
+  padding: 12px 10px;
+  display: flex;
+  flex-direction: column;
+  box-shadow: var(--bz-shadow-xs);
+  overflow-y: auto;
+}
+
+.nav-item {
+  width: 100%;
+  border: 1px solid transparent;
+  background: transparent;
+  padding: 9px 12px;
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--bz-text-secondary);
+  cursor: pointer;
+  text-align: left;
+  transition: all 0.14s ease;
+}
+.nav-item:hover { background: var(--bz-bg-hover); color: var(--bz-text-primary); }
+.nav-item.active { background: var(--bz-accent-soft); color: var(--bz-accent); }
+.nav-item svg { width: 16px; height: 16px; flex-shrink: 0; }
+
+.main-viewport { flex: 1; min-width: 0; min-height: 0; display: flex; flex-direction: column; gap: 12px; }
+
+.page-bar {
+  height: 52px;
+  background: var(--bz-bg-surface);
+  border: 1px solid var(--bz-border);
+  border-radius: 12px;
+  padding: 0 20px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  flex-shrink: 0;
+  box-shadow: var(--bz-shadow-xs);
+}
+
+.page-title { font-size: 15.5px; font-weight: 600; color: var(--bz-text-primary); }
+
+.page-content {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+/* =========================================================================
+   Clean Surface & Controls
+   ========================================================================= */
+.bz-surface {
+  background: var(--bz-bg-surface);
+  border: 1px solid var(--bz-border);
+  border-radius: 12px;
+  padding: 18px 20px;
+  box-shadow: var(--bz-shadow-xs);
+}
+
+.bz-card {
+  background: #ffffff;
+  border: 1px solid var(--bz-border);
+  border-radius: 10px;
+  padding: 13px 15px;
+  transition: border-color 0.14s ease, box-shadow 0.14s ease;
+}
+.bz-card.clickable { cursor: pointer; }
+.bz-card.clickable:hover { border-color: #cbd5e1; box-shadow: var(--bz-shadow-sm); }
+.bz-card.selected { border-color: var(--bz-accent); background: var(--bz-accent-soft); }
+
+.bz-card-soft {
+  background: var(--bz-bg-canvas);
+  border: 1px solid var(--bz-border);
+  border-radius: 10px;
+  padding: 12px 14px;
+}
+
+.bz-btn-primary {
+  display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+  background: var(--bz-accent); color: #ffffff;
+  border: 1px solid var(--bz-accent); border-radius: 8px;
+  padding: 6px 14px; font-size: 12.5px; font-weight: 500; cursor: pointer; white-space: nowrap;
+}
+.bz-btn-primary:hover:not(:disabled) { background: var(--bz-accent-hover); }
+
+.bz-btn-secondary {
+  display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+  background: #ffffff; color: #334155;
+  border: 1px solid var(--bz-border-strong); border-radius: 8px;
+  padding: 6px 13px; font-size: 12.5px; font-weight: 500; cursor: pointer; white-space: nowrap;
+}
+.bz-btn-secondary:hover:not(:disabled) { background: var(--bz-bg-hover); color: var(--bz-text-primary); }
+
+.bz-btn-ghost {
+  display: inline-flex; align-items: center; justify-content: center;
+  background: transparent; color: var(--bz-text-secondary);
+  border: 1px solid transparent; border-radius: 8px;
+  padding: 5px 9px; font-size: 12.5px; font-weight: 500; cursor: pointer;
+}
+.bz-btn-ghost:hover { background: var(--bz-bg-subtle); color: var(--bz-text-primary); }
+.bz-btn-sm { padding: 4px 10px; font-size: 12px; }
+
+.bz-input, .bz-textarea, .bz-select {
+  width: 100%; background: #ffffff;
+  border: 1px solid var(--bz-border-strong); border-radius: 8px;
+  padding: 7px 11px; font-size: 13px; color: var(--bz-text-primary); outline: none;
+}
+.bz-input:focus, .bz-textarea:focus, .bz-select:focus { border-color: var(--bz-accent); }
+.bz-textarea { resize: vertical; min-height: 76px; }
+
+.bz-tag {
+  display: inline-flex; align-items: center; gap: 4px;
+  padding: 2px 8px; border-radius: 6px; font-size: 11.5px; font-weight: 500;
+  background: var(--bz-bg-subtle); color: var(--bz-text-secondary);
+  border: 1px solid var(--bz-border); white-space: nowrap;
+}
+.bz-tag.accent { background: var(--bz-accent-soft); color: var(--bz-accent); border-color: var(--bz-accent-border); }
+.bz-tag.ok { background: var(--ok-bg); color: var(--ok); border-color: var(--ok-border); }
+.bz-tag.warn { background: var(--warn-bg); color: var(--warn); border-color: var(--warn-border); }
+.bz-tag.danger { background: var(--danger-bg); color: var(--danger); border-color: var(--danger-border); }
+
+/* Tabs */
+.tabs { display: flex; align-items: center; gap: 22px; border-bottom: 1px solid var(--bz-border); }
+.tab-btn {
+  border: none; background: transparent; padding: 10px 2px;
+  font-size: 13px; font-weight: 500; color: var(--bz-text-muted);
+  border-bottom: 2px solid transparent; cursor: pointer; margin-bottom: -1px;
+}
+.tab-btn:hover { color: var(--bz-text-primary); }
+.tab-btn.active { color: var(--bz-accent); border-bottom-color: var(--bz-accent); }
+
+/* Grids */
+.grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+.grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+.grid-12 { display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 14px; }
+.grid-21 { display: grid; grid-template-columns: 0.85fr 1.15fr; gap: 14px; }
+.grid-roles { display: grid; grid-template-columns: 210px 1fr 310px; gap: 14px; }
+.grid-okr { display: grid; grid-template-columns: 200px 1.15fr 0.85fr; gap: 14px; }
+.grid-iam { display: grid; grid-template-columns: 248px 1fr; gap: 14px; }
+.stack-xs { display: flex; flex-direction: column; gap: 8px; }
+.stack-sm { display: flex; flex-direction: column; gap: 12px; }
+.stack-md { display: flex; flex-direction: column; gap: 16px; }
+.sec-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 12px; }
+.sec-title { font-size: 14px; font-weight: 600; color: var(--bz-text-primary); }
+
+.bar-track { width: 100%; height: 6px; background: var(--bz-bg-subtle); border-radius: 99px; overflow: hidden; }
+.bar-fill { height: 100%; border-radius: 99px; background: var(--bz-accent); transition: width 0.35s ease; }
+.bar-fill.ok { background: var(--ok); }
+.bar-fill.warn { background: #d97706; }
+.bar-fill.danger { background: var(--danger); }
+
+.bz-table { width: 100%; border-collapse: collapse; font-size: 12.5px; }
+.bz-table th { text-align: left; font-weight: 500; color: var(--bz-text-muted); padding: 9px 12px; background: var(--bz-bg-canvas); border-bottom: 1px solid var(--bz-border); }
+.bz-table td { padding: 10px 12px; border-bottom: 1px solid var(--bz-border); vertical-align: middle; }
+
+/* Org Tree Node (Baize IAM Style) */
+.org-tree-btn {
+  width: 100%; border: none; background: transparent;
+  padding: 7px 10px; border-radius: 7px; text-align: left;
+  display: flex; align-items: center; justify-content: space-between;
+  font-size: 12.5px; color: var(--bz-text-secondary); cursor: pointer;
+}
+.org-tree-btn:hover { background: var(--bz-bg-hover); color: var(--bz-text-primary); }
+.org-tree-btn.active { background: var(--bz-accent-soft); color: var(--bz-accent); font-weight: 600; }
+
+/* Workflow Canvas */
+.wf-canvas-box {
+  background: radial-gradient(#e2e8f0 1px, transparent 1px);
+  background-size: 18px 18px;
+  background-color: #fafbfd;
+  border: 1px solid var(--bz-border);
+  border-radius: 10px;
+  padding: 14px;
+  overflow-x: auto;
+}
+.wf-node { cursor: pointer; }
+
+/* AI QC Card */
+.qc-banner {
+  background: var(--ok-bg); border: 1px solid var(--ok-border);
+  border-radius: 10px; padding: 14px 16px;
+  display: flex; align-items: center; justify-content: space-between; gap: 14px;
+}
+.qc-banner.danger { background: var(--danger-bg); border-color: var(--danger-border); }
+
+/* J.A.R.V.I.S. Holographic Orange-Blue 3D Canvas */
+.jarvis-stage {
+  position: relative;
+  height: 500px;
+  border-radius: 12px;
+  background: radial-gradient(ellipse at 50% 44%, #0c1d38 0%, #060d1b 65%, #030710 100%);
+  border: 1px solid #163257;
+  overflow: hidden;
+  box-shadow: inset 0 0 60px rgba(14, 165, 233, 0.08);
+}
+.jarvis-stage canvas { width: 100%; height: 100%; display: block; cursor: grab; }
+.jarvis-stage canvas:active { cursor: grabbing; }
+.jarvis-hud-top {
+  position: absolute; top: 14px; left: 16px; right: 16px;
+  display: flex; justify-content: space-between; align-items: flex-start; pointer-events: none;
+}
+.jarvis-title-block { color: #e0f2fe; }
+.jarvis-kicker { font-family: "SF Mono", Consolas, monospace; font-size: 10px; letter-spacing: 0.16em; color: rgba(56, 189, 248, 0.72); }
+.jarvis-name { font-size: 16px; font-weight: 600; color: #f8fafc; margin-top: 2px; text-shadow: 0 0 14px rgba(56, 189, 248, 0.45); }
+.jarvis-coord { font-family: "SF Mono", Consolas, monospace; font-size: 10.5px; color: rgba(148, 163, 184, 0.75); text-align: right; line-height: 1.5; }
+.jarvis-hud-bottom {
+  position: absolute; bottom: 14px; left: 16px; right: 16px;
+  display: flex; justify-content: space-between; align-items: center; pointer-events: none;
+}
+.jarvis-legend {
+  display: flex; gap: 14px; font-size: 11px; color: rgba(226, 232, 240, 0.82);
+  background: rgba(5, 11, 22, 0.62); border: 1px solid rgba(56, 189, 248, 0.25);
+  border-radius: 8px; padding: 5px 12px; backdrop-filter: blur(4px);
+}
+.jarvis-btn {
+  pointer-events: auto;
+  background: rgba(5, 11, 22, 0.72); border: 1px solid rgba(56, 189, 248, 0.35);
+  color: #bae6fd; border-radius: 7px; padding: 4px 10px; font-size: 11.5px; cursor: pointer;
+}
+.jarvis-btn:hover { border-color: #ff9f1c; color: #ffcf70; }
+
+/* OKR Grade & Bias Scale */
+.grade-row { display: flex; gap: 8px; }
+.grade-btn {
+  flex: 1; height: 34px; border-radius: 99px;
+  border: 1px solid var(--bz-border-strong); background: #ffffff;
+  font-size: 13px; font-weight: 600; color: var(--bz-text-secondary); cursor: pointer;
+}
+.grade-btn.active { background: var(--bz-accent); border-color: var(--bz-accent); color: #ffffff; }
+
+.bias-scale {
+  display: grid; grid-template-columns: 1fr 1fr 1fr;
+  border-radius: 8px; overflow: hidden; border: 1px solid var(--bz-border);
+  font-size: 11.5px; text-align: center; font-weight: 500;
+}
+.bias-seg { padding: 6px 4px; }
+.bias-seg.strict { background: #ffedd5; color: #c2410c; }
+.bias-seg.normal { background: #e0e7ff; color: #3730a3; }
+.bias-seg.loose  { background: #dcfce7; color: #15803d; }
+
+/* Switch */
+.switch { position: relative; display: inline-block; width: 34px; height: 19px; flex-shrink: 0; }
+.switch input { opacity: 0; width: 0; height: 0; }
+.slider { position: absolute; inset: 0; cursor: pointer; background: #cbd5e1; border-radius: 99px; transition: 0.2s; }
+.slider:before { content: ""; position: absolute; height: 15px; width: 15px; left: 2px; bottom: 2px; background: #fff; border-radius: 50%; transition: 0.2s; }
+.switch input:checked + .slider { background: var(--bz-accent); }
+.switch input:checked + .slider:before { transform: translateX(15px); }
+
+/* Login Overlay, Modal & Toast */
+.login-screen {
+  position: fixed; inset: 0; z-index: 100;
+  background: linear-gradient(135deg, #f1f5f9 0%, #e0e7ff 50%, #f8fafc 100%);
+  display: none; align-items: center; justify-content: center; padding: 24px;
+}
+.login-screen.open { display: flex; }
+.login-card { width: 400px; background: #ffffff; border: 1px solid var(--bz-border); border-radius: 16px; padding: 28px; box-shadow: var(--bz-shadow-lg); display: flex; flex-direction: column; gap: 16px; }
+
+.modal-backdrop { position: fixed; inset: 0; background: rgba(15, 23, 42, 0.45); backdrop-filter: blur(3px); display: none; align-items: center; justify-content: center; z-index: 80; padding: 20px; }
+.modal-backdrop.open { display: flex; }
+.modal-box { width: 540px; max-width: 95vw; max-height: 88vh; overflow-y: auto; background: #ffffff; border: 1px solid var(--bz-border); border-radius: 14px; padding: 20px 22px; box-shadow: var(--bz-shadow-lg); display: flex; flex-direction: column; gap: 14px; }
+
+.toast-wrap { position: fixed; top: 18px; left: 50%; transform: translateX(-50%); z-index: 120; display: flex; flex-direction: column; gap: 8px; pointer-events: none; }
+.toast-pill { background: #0f172a; color: #ffffff; padding: 8px 16px; border-radius: 99px; font-size: 12.5px; font-weight: 500; box-shadow: var(--bz-shadow-lg); }
+.toast-pill.ok { background: #15803d; }
+
+/* =========================================================================
+   VIZOR COMMUNITY UI PORT — HR INTELLIGENCE WORKSPACE (/hr_qa)
+   Adapted from vizor-community-ui (GPL-3.0) visual architecture & shell.css
+   Scoped strictly to .vizor-shell so Baize light views remain unaffected.
+   ========================================================================= */
+.vizor-shell {
+  --vz-ink: #000104;
+  --vz-font: system-ui, "Segoe UI", "Microsoft YaHei UI", "Microsoft YaHei", sans-serif;
+  --vz-mono: "Cascadia Mono", Consolas, ui-monospace, monospace;
+  --vz-text: #dce8ee;
+  --vz-text-2: #b3c5ce;
+  --vz-text-3: #7f9aa8;
+  --vz-text-4: #5d7684;
+  --vz-ice: #a6c8d8;
+  --vz-ice-hi: #cfe4ee;
+  --vz-gold: #d6bf96;
+  --vz-gold-hi: #ecdcbc;
+  --vz-line: #abd9eb1a;
+  --vz-line-2: #abd9eb30;
+  --vz-line-top: #abd9eb55;
+  --vz-glass-solid: linear-gradient(160deg, #0b1720f2, #060b10f6 60%, #070d12f6);
+  --vz-r-panel: 3px 18px;
+  --vz-r-row: 2px 10px;
+  --vz-r-chip: 2px 7px;
+  --vz-ease: cubic-bezier(.22, 1, .36, 1);
+
+  position: relative;
+  isolation: isolate;
+  flex: 1;
+  min-height: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  border-radius: 18px;
+  background: var(--vz-ink);
+  color: var(--vz-text);
+  font: 13px/1.5 var(--vz-font);
+  color-scheme: dark;
+}
+.vizor-shell *, .vizor-shell *::before, .vizor-shell *::after { box-sizing: border-box; }
+.vizor-shell button { font: inherit; color: inherit; cursor: pointer; }
+
+/* Real Three.js WebGL Silk Ribbon Starfield iframe */
+.vizor-shell .vizor-silk-background {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border: 0;
+  z-index: 0;
+  background: #000104;
+  pointer-events: auto;
+  transition: opacity .5s var(--vz-ease), left .65s var(--vz-ease), top .65s var(--vz-ease), width .65s var(--vz-ease), height .65s var(--vz-ease);
+  -webkit-mask-image: linear-gradient(180deg, transparent 0, #000 72px);
+  mask-image: linear-gradient(180deg, transparent 0, #000 72px);
+}
+.vizor-shell.vizor-memories-open .vizor-silk-background {
+  opacity: .52;
+  pointer-events: none;
+  -webkit-mask-image: radial-gradient(ellipse 52% 72% at 22% 52%, #000 35%, rgba(0,0,0,.35) 62%, transparent 88%);
+  mask-image: radial-gradient(ellipse 52% 72% at 22% 52%, #000 35%, rgba(0,0,0,.35) 62%, transparent 88%);
+}
+
+/* Vignette & subtle horizon glow (Observatory depth) */
+.vizor-shell .vizor-stage-vignette {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse 34% 7% at 50% 86%, #d6bf9614, transparent 70%),
+    radial-gradient(ellipse 78% 74% at 50% 47%, transparent 52%, #00010466 80%, #000104cc 100%);
+}
+
+/* Top Header (Vizor minimal chrome + fade into starfield) */
+.vizor-shell .vizor-header {
+  position: absolute;
+  inset: 0 0 auto;
+  z-index: 15;
+  height: 74px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 26px;
+  background: linear-gradient(180deg, #000104 0%, #000104f0 62%, #00010400 100%);
+  pointer-events: none;
+}
+.vizor-shell .vizor-header > * { pointer-events: auto; }
+.vizor-shell .vizor-header button { border: 0; background: none; }
+
+.vizor-shell .vizor-brand {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  text-align: left;
+  font-weight: 700;
+  letter-spacing: 2px;
+  color: #ecece9;
+}
+.vizor-shell .vizor-logo-image {
+  width: 44px;
+  height: 38px;
+  object-fit: contain;
+  flex: 0 0 44px;
+}
+.vizor-shell .vizor-brand-wordmark {
+  display: block;
+  white-space: nowrap;
+  font-size: 13px;
+  line-height: 1.2;
+}
+.vizor-shell .vizor-brand-sub {
+  font-weight: 400;
+  margin-left: 5px;
+  color: #a6c8d8;
+}
+.vizor-shell .vizor-brand small {
+  display: block;
+  margin-top: 4px;
+  font-size: 9px;
+  font-weight: 400;
+  color: #889aa5;
+  letter-spacing: 0.16em;
+}
+
+/* Minimal centered 3-tab navigation with champagne-gold hairline */
+.vizor-shell .vizor-header nav {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  display: flex;
+  align-items: stretch;
+  gap: 6px;
+  height: 50px;
+  background: transparent;
+}
+.vizor-shell .vizor-header nav button {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 6px 22px 10px;
+  gap: 3px;
+  color: #99abb6;
+  font-size: 13px;
+  font-weight: 400;
+  line-height: 18px;
+  letter-spacing: 2px;
+  transition: color .2s ease;
+}
+.vizor-shell .vizor-header nav button small {
+  display: block;
+  font-family: var(--vz-mono);
+  font-size: 8.5px;
+  line-height: 10px;
+  letter-spacing: 1.8px;
+  color: #6a8492;
+  transition: color .2s ease;
+}
+.vizor-shell .vizor-header nav button::after {
+  content: "";
+  position: absolute;
+  left: calc(50% - 13px);
+  bottom: 2px;
+  width: 26px;
+  height: 1px;
+  background: var(--vz-gold);
+  border-radius: 1px;
+  opacity: 0;
+  transform: scaleX(.4);
+  transition: opacity .35s var(--vz-ease), transform .35s var(--vz-ease);
+  pointer-events: none;
+}
+.vizor-shell .vizor-header nav button:hover { color: #cee2e9; }
+.vizor-shell .vizor-header nav button:hover small { color: var(--vz-text-3); }
+.vizor-shell .vizor-header nav button.active {
+  color: #f2f7fa;
+  text-shadow: 0 0 18px #a6c8d855;
+}
+.vizor-shell .vizor-header nav button.active small { color: var(--vz-ice); }
+.vizor-shell .vizor-header nav button.active::after { opacity: 1; transform: scaleX(1); }
+
+.vizor-shell .vizor-header-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.vizor-shell .vizor-skin-toggle {
+  padding: 5px 12px !important;
+  border-radius: 999px !important;
+  border: 1px solid rgba(171, 217, 235, 0.26) !important;
+  background: rgba(8, 18, 26, 0.72) !important;
+  color: #a9cad8 !important;
+  font: 500 11px/1.2 var(--vz-font) !important;
+  letter-spacing: 0.06em;
+  transition: border-color .2s, color .2s, background .2s;
+}
+.vizor-shell .vizor-skin-toggle:hover {
+  border-color: rgba(214, 191, 150, 0.6) !important;
+  color: #f2e2c2 !important;
+  background: rgba(16, 28, 38, 0.88) !important;
+}
+
+/* Scene Layer */
+.vizor-shell .vizor-scene {
+  position: absolute;
+  inset: 0;
+  z-index: 4;
+  pointer-events: none;
+  transition: opacity .45s var(--vz-ease);
+}
+.vizor-shell .vizor-scene > * { pointer-events: auto; }
+.vizor-shell.vizor-chat-open .vizor-scene { opacity: .28; pointer-events: none; }
+
+/* Observatory Star-Orbit SVG Ring */
+.vizor-shell .vz-orbit {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  pointer-events: none !important;
+  z-index: 2;
+}
+.vizor-shell .vz-orbit ellipse { fill: none; }
+.vizor-shell .vz-orbit .o-line { stroke: #a6c8d8; stroke-opacity: .16; stroke-width: 1; }
+.vizor-shell .vz-orbit .o-ticks { stroke: #cfe4ee; stroke-opacity: .34; stroke-width: 7; stroke-dasharray: .12 2.38; }
+.vizor-shell .vz-orbit .o-ticks.major { stroke: #d6bf96; stroke-opacity: .68; stroke-width: 15; stroke-dasharray: .18 29.82; }
+
+/* Orbiting Jellyfish & Capsule Module Cards */
+.vizor-shell .vz-orbit-layer {
+  position: absolute;
+  inset: 0;
+  z-index: 5;
+  pointer-events: none;
+}
+.vizor-shell .jelly {
+  position: absolute;
+  z-index: 4;
+  width: 108px;
+  height: 84px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  transform: translate(-50%, -68%);
+  pointer-events: auto;
+  transition: filter .35s ease, transform .35s ease;
+}
+.vizor-shell .jelly:hover {
+  transform: translate(-50%, -72%) scale(1.05);
+}
+.vizor-shell .jelly img {
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: cover;
+  pointer-events: none;
+  filter: saturate(0.85) brightness(1.18) url(#vz-jelly-key);
+  -webkit-mask-image: radial-gradient(ellipse 56% 58% at 50% 46%, #000 42%, transparent 94%);
+  mask-image: radial-gradient(ellipse 56% 58% at 50% 46%, #000 42%, transparent 94%);
+}
+.vizor-shell .jelly:hover img {
+  filter: saturate(1.1) brightness(1.42) url(#vz-jelly-key);
+}
+.vizor-shell .jelly-label[data-module] {
+  position: absolute;
+  z-index: 6;
+  transform: translate(-50%, 6px);
+  width: 172px;
+  height: 44px;
+  padding: 5px 11px 5px 7px;
+  display: grid;
+  grid-template-columns: 26px minmax(0, 1fr) auto;
+  grid-template-areas: "icon name count";
+  align-items: center;
+  column-gap: 7px;
+  border-radius: 9999px;
+  background: linear-gradient(115deg, rgba(16, 26, 34, .82), rgba(7, 12, 18, .86));
+  border: 1px solid rgba(205, 222, 235, .24);
+  box-shadow: inset 0 1px 0 #ffffff12, 0 6px 18px #0006;
+  text-align: left;
+  pointer-events: auto;
+  transition: border-color .25s, background .25s, box-shadow .25s, transform .25s;
+}
+.vizor-shell .jelly-label[data-module] .jl-icon {
+  grid-area: icon;
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  background: color-mix(in srgb, var(--mod) 14%, transparent);
+  border: 1px solid color-mix(in srgb, var(--mod) 30%, transparent);
+  color: var(--mod);
+  display: grid;
+  place-items: center;
+}
+.vizor-shell .jelly-label[data-module] .jl-name {
+  grid-area: name;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  color: #b7c8d3;
+  font-size: 9.5px;
+  line-height: 11px;
+  letter-spacing: 0.4px;
+  min-width: 0;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.vizor-shell .jelly-label[data-module] .jl-name em {
+  order: -1;
+  font-style: normal;
+  font-size: 11.5px;
+  line-height: 14px;
+  font-weight: 600;
+  letter-spacing: 0.8px;
+  color: #f2f6f8;
+}
+.vizor-shell .jelly-label[data-module] .jl-count {
+  grid-area: count;
+  border-left: 1px solid #c2d4df24;
+  padding-left: 7px;
+  font-size: 15px;
+  font-weight: 300;
+  line-height: 1;
+  color: #e6edf1;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.vizor-shell .jelly-label[data-module]:hover {
+  background: linear-gradient(115deg, color-mix(in srgb, var(--mod) 22%, rgba(40, 45, 50, .52)), rgba(16, 19, 22, .45));
+  border-color: color-mix(in srgb, var(--mod) 65%, transparent);
+  box-shadow: inset 0 1px 0 #ffffff18, 0 0 18px color-mix(in srgb, var(--mod) 28%, transparent), 0 6px 18px #0004;
+  transform: translate(-50%, 8px);
+}
+
+/* =========================================================================
+   LEFT (.vz-sys-panel) & RIGHT (.vz-weather-panel) DIAGONAL BEVEL HUD CARDS
+   Exact 244px width, 3px 18px diagonal radius, #abd9eb55 top hairline
+   ========================================================================= */
+.vizor-shell .vz-sys-panel,
+.vizor-shell .vz-weather-panel {
+  position: absolute;
+  z-index: 8;
+  top: 72px;
+  bottom: 22px;
+  width: 244px;
+  padding: 13px 15px;
+  color: #c4dce5;
+  border-top: 1px solid #abd9eb55;
+  border-bottom: 1px solid #abd9eb20;
+  background: linear-gradient(120deg, rgba(8, 19, 29, 0.84), rgba(5, 11, 16, 0.78));
+  border-radius: 3px 18px 3px 18px;
+  pointer-events: auto;
+  font: 12px var(--vz-font);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  transition: opacity .5s var(--vz-ease), transform .55s var(--vz-ease), visibility 0s linear 0s;
+}
+.vizor-shell .vz-sys-panel { left: 22px; }
+.vizor-shell .vz-weather-panel { right: 22px; }
+
+.vizor-shell.vizor-chat-open .vz-sys-panel,
+.vizor-shell.vizor-chat-open .vz-weather-panel,
+.vizor-shell.vizor-memories-open .vz-sys-panel,
+.vizor-shell.vizor-memories-open .vz-weather-panel {
+  opacity: 0;
+  pointer-events: none;
+  visibility: hidden;
+}
+.vizor-shell.vizor-chat-open .vz-sys-panel { transform: translateX(-22px); }
+.vizor-shell.vizor-chat-open .vz-weather-panel { transform: translateX(22px); }
+
+.vizor-shell .vz-widget-caption {
+  font-size: 10px;
+  letter-spacing: 2px;
+  color: #a6c8d8;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-shrink: 0;
+}
+.vizor-shell .vz-widget-caption span {
+  margin-left: auto;
+  letter-spacing: 1px;
+  color: #7894a4;
+}
+.vizor-shell .vz-widget-caption i {
+  width: 4px;
+  height: 4px;
+  background: #afe8ff;
+  box-shadow: 0 0 9px #8adfff;
+  border-radius: 50%;
+}
+
+.vizor-shell .vz-clock {
+  font-size: 32px;
+  letter-spacing: 1.5px;
+  font-weight: 200;
+  font-variant-numeric: tabular-nums;
+  margin-top: 5px;
+  line-height: 1.15;
+  color: #e4f2f7;
+  text-shadow: 0 0 16px #7ac9e530;
+  flex-shrink: 0;
+}
+.vizor-shell .vz-clock em {
+  font-style: normal;
+  font-size: 15px;
+  margin-left: 3px;
+  color: #8ca7b4;
+  letter-spacing: 0;
+}
+.vizor-shell .vz-date {
+  color: #91aebc;
+  font-size: 10.5px;
+  letter-spacing: .6px;
+  margin-top: 2px;
+  flex-shrink: 0;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.vizor-shell .vz-geo {
+  margin: 8px 0 5px;
+  border-top: 1px solid #8bcbe320;
+  border-bottom: 1px solid #8bcbe320;
+  padding: 5px 0 7px;
+  flex-shrink: 0;
+}
+.vizor-shell .vz-sys-chart svg {
+  display: block;
+  width: 100%;
+  height: 50px;
+  margin: 2px 0 6px;
+}
+.vizor-shell .vz-globe-button {
+  display: block;
+  width: 100%;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  text-align: left;
+  border-radius: 4px;
+}
+.vizor-shell .vz-globe-button canvas {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 480 / 250;
+  transition: filter .3s;
+}
+.vizor-shell .vz-globe-button:hover canvas { filter: brightness(1.17); }
+
+.vizor-shell .vz-geo-name {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 11.5px;
+  color: #d5e9ee;
+  letter-spacing: .8px;
+}
+.vizor-shell .vz-geo-name i {
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: #e5c28c;
+  box-shadow: 0 0 7px #e5c28c80;
+}
+.vizor-shell .vz-geo-name small {
+  margin-left: auto;
+  font-size: 9px;
+  color: #8daebb;
+  letter-spacing: 0;
+}
+.vizor-shell .vz-geo-source {
+  font-size: 9px;
+  color: #7e9ba8;
+  margin-top: 4px;
+  letter-spacing: .3px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.vizor-shell .vz-geo-coords {
+  display: grid;
+  gap: 4px;
+  padding-top: 7px;
+  font: 10px var(--vz-mono);
+  color: #8faebd;
+}
+.vizor-shell .vz-geo-coords span { display: flex; justify-content: space-between; }
+.vizor-shell .vz-geo-coords b { font-weight: 400; color: #e1c59b; }
+.vizor-shell .vz-sys-rows {
+  border-top: 1px solid #9abed721;
+  margin-top: 7px;
+  padding-top: 7px;
+  flex-shrink: 0;
+}
+
+.vizor-shell .vz-weather-now {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 7px 0;
+  flex-shrink: 0;
+}
+.vizor-shell .vz-weather-now b {
+  font-size: 30px;
+  font-weight: 250;
+  color: #ead5b3;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+}
+.vizor-shell .vz-weather-now span { font-size: 12px; color: #cde4ed; }
+.vizor-shell .vz-weather-now small { display: block; color: #8ca7b4; font-size: 10px; margin-top: 3px; }
+
+.vizor-shell .vz-forecast {
+  display: flex;
+  justify-content: space-between;
+  border-top: 1px solid #9abed721;
+  padding-top: 8px;
+  flex-shrink: 0;
+}
+.vizor-shell .vz-forecast div { display: grid; gap: 3px; font-size: 10px; color: #8da8b6; }
+.vizor-shell .vz-forecast b { font-weight: 400; color: #cde4ed; font-size: 11px; }
+.vizor-shell .vz-forecast small { color: #c6bba6; font-size: 9.5px; }
+
+.vizor-shell .vz-geo-actions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  margin-top: 4px;
+  flex-shrink: 0;
+}
+.vizor-shell .vz-route-btn {
+  background: #0e202f77;
+  border: 1px solid #77c5e344;
+  color: #bde7f7;
+  font-size: 10px;
+  padding: 4px 8px;
+  border-radius: 4px;
+  transition: all .2s ease;
+}
+.vizor-shell .vz-route-btn:hover {
+  background: #1a3c54aa;
+  border-color: #92d9f788;
+  color: #fff;
+}
+.vizor-shell .vz-sys-panel footer,
+.vizor-shell .vz-weather-panel footer {
+  margin-top: auto;
+  padding-top: 7px;
+  font-size: 9px;
+  color: #819ca9;
+  letter-spacing: .3px;
+  flex-shrink: 0;
+}
+
+/* Real Vizor TELEMETRY STREAM animated data-bus */
+.vizor-shell .vz-stream-fill {
+  position: relative;
+  flex: 1 1 0;
+  min-height: 0;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  margin-top: 9px;
+  border-top: 1px solid #9fdef04d;
+  background: linear-gradient(120deg, #16374938, transparent 70%);
+  padding: 9px 0 0;
+  isolation: isolate;
+}
+.vizor-shell .vz-stream-title {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font: 9px var(--vz-mono);
+  letter-spacing: 1.3px;
+  color: #c1e8f4;
+  margin-bottom: 9px;
+}
+.vizor-shell .vz-stream-title > span { display: flex; align-items: center; gap: 6px; }
+.vizor-shell .vz-stream-title i {
+  width: 4px;
+  height: 4px;
+  background: #b4eeff;
+  box-shadow: 0 0 9px #9ee3ff;
+  border-radius: 50%;
+}
+.vizor-shell .vz-stream-title > b { font-size: 8px; color: #edcb94; font-weight: 400; }
+
+.vizor-shell .vz-stream-bus { display: grid; gap: 7px; margin-bottom: 10px; }
+.vizor-shell .vz-stream-lane {
+  display: grid;
+  grid-template-columns: 32px 1fr 34px;
+  align-items: center;
+  gap: 7px;
+  font: 9px var(--vz-mono);
+  color: #a9cfdf;
+}
+.vizor-shell .vz-stream-lane > strong { font-size: 9.5px; font-weight: 400; color: #d4edf5; text-align: right; }
+.vizor-shell .vz-stream-lane > div {
+  height: 9px;
+  position: relative;
+  overflow: hidden;
+  border-top: 1px solid #74bbd32e;
+  border-bottom: 1px solid #74bbd319;
+  background: repeating-linear-gradient(90deg, #92d6e421 0 1px, transparent 1px 9px);
+}
+.vizor-shell .vz-stream-lane i,
+.vizor-shell .vz-stream-lane b,
+.vizor-shell .vz-stream-lane em {
+  position: absolute;
+  top: 3px;
+  left: -40%;
+  height: 2px;
+  width: 38%;
+  background: linear-gradient(90deg, transparent, #82d8f2, #e3f8ff);
+  box-shadow: 0 0 6px #9fe7ff;
+  animation: vzStreamPacket 3.1s linear infinite;
+}
+.vizor-shell .vz-stream-lane b { animation-delay: -1.55s; width: 18%; opacity: .6; }
+.vizor-shell .vz-stream-lane em { animation-delay: -2.4s; width: 6%; opacity: .8; }
+.vizor-shell .vz-stream-lane.lane-1 i,
+.vizor-shell .vz-stream-lane.lane-1 b,
+.vizor-shell .vz-stream-lane.lane-1 em { animation-duration: 4s; }
+.vizor-shell .vz-stream-lane.lane-2 i,
+.vizor-shell .vz-stream-lane.lane-2 b,
+.vizor-shell .vz-stream-lane.lane-2 em {
+  background: linear-gradient(90deg, transparent, #d7ad6c, #ffe4b8);
+  box-shadow: 0 0 6px #ebbf79;
+  animation-duration: 3.6s;
+}
+.vizor-shell .vz-stream-columns,
+.vizor-shell .vz-stream-row {
+  display: grid;
+  grid-template-columns: 1.45fr 1fr 1fr 1fr;
+  align-items: center;
+  gap: 4px;
+}
+.vizor-shell .vz-stream-columns {
+  font: 8.5px var(--vz-font);
+  color: #7d9cab;
+  padding-bottom: 5px;
+  border-bottom: 1px solid #a2cfdf24;
+}
+.vizor-shell .vz-stream-columns > span:not(:first-child),
+.vizor-shell .vz-stream-row > span { text-align: right; }
+.vizor-shell .vz-stream-log {
+  flex: 1 1 0;
+  min-height: 0;
+  overflow: hidden;
+  position: relative;
+  -webkit-mask-image: linear-gradient(#000 76%, transparent);
+  mask-image: linear-gradient(#000 76%, transparent);
+}
+.vizor-shell .vz-stream-row {
+  height: 22px;
+  border-bottom: 1px solid #83bbd010;
+  font: 9.5px var(--vz-mono);
+  color: #b7deed;
+  animation: vzStreamArrive .45s ease-out;
+}
+.vizor-shell .vz-stream-row:first-child {
+  color: #e1f6ff;
+  background: linear-gradient(90deg, #83d4f018, transparent);
+}
+.vizor-shell .vz-stream-row time { color: #87b0c2; font-size: 9px; }
+.vizor-shell .vz-stream-row > span:last-child { color: #eac58d; }
+.vizor-shell .vz-stream-bottom {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding: 6px 0 2px;
+  font: 7.5px var(--vz-mono);
+  letter-spacing: .6px;
+  color: #7da8bb;
+}
+.vizor-shell .vz-stream-bottom > span:first-child { margin-right: auto; }
+.vizor-shell .vz-stream-bottom i {
+  width: 3px;
+  height: 3px;
+  background: #a2e1f6;
+  animation: vzStreamBlink 2s infinite;
+}
+.vizor-shell .vz-stream-bottom i:nth-of-type(2) { animation-delay: .3s; }
+.vizor-shell .vz-stream-bottom i:nth-of-type(3) { animation-delay: .6s; }
+
+@keyframes vzStreamPacket { to { left: 110%; } }
+@keyframes vzStreamArrive { from { transform: translateY(-6px); filter: brightness(1.6); } to { transform: none; filter: none; } }
+@keyframes vzStreamBlink { 0%, 70%, 100% { opacity: .25; } 35% { opacity: 1; } }
+
+/* =========================================================================
+   BOTTOM FLOATING .vizor-conversation & .vizor-chat-open EXPANSION
+   Exact Vizor deep-sea glass dock + champagne-gold heading + white send btn
+   ========================================================================= */
+.vizor-shell .vizor-conversation {
+  position: absolute;
+  z-index: 16;
+  bottom: 16px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: min(760px, calc(100% - 540px));
+  min-width: 480px;
+  max-height: calc(100% - 96px);
+  display: flex;
+  flex-direction: column;
+  border-radius: 22px;
+  background: linear-gradient(172deg, rgba(12, 22, 32, .88), rgba(4, 8, 13, .94) 62%);
+  border: 1px solid rgba(171, 217, 235, .20);
+  border-top-color: rgba(171, 217, 235, .40);
+  box-shadow: inset 0 1px 0 #ffffff12, 0 -20px 60px -36px rgba(166, 200, 216, .28), 0 24px 68px rgba(0, 0, 0, .65);
+  overflow: hidden;
+  transition: width .35s var(--vz-ease), height .35s var(--vz-ease);
+}
+.vizor-shell.vizor-memories-open .vizor-conversation { display: none; }
+
+.vizor-shell.vizor-chat-open .vizor-conversation {
+  width: min(980px, calc(100% - 64px));
+  height: calc(100% - 96px);
+  background: linear-gradient(150deg, rgba(10, 18, 26, .92), rgba(4, 8, 13, .95));
+  animation: vzPop .42s cubic-bezier(.2, .9, .25, 1.05) both;
+}
+.vizor-shell.vizor-chat-open .vizor-conversation::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 12%;
+  right: 12%;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, #d6bf96, #cfe4ee, transparent);
+  opacity: .75;
+  pointer-events: none;
+}
+@keyframes vzPop {
+  0% { opacity: 0; transform: translateX(-50%) translateY(26px) scale(.96); }
+  100% { opacity: 1; transform: translateX(-50%) translateY(0) scale(1); }
+}
+
+.vizor-shell .vizor-chat-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 8px 18px;
+  border-bottom: 1px solid rgba(150, 210, 255, .10);
+  font-size: 11.5px;
+  color: #b6c8d2;
+  flex-shrink: 0;
+}
+.vizor-shell .vizor-chat-heading > span {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  letter-spacing: 0.8px;
+}
+.vizor-shell .vizor-chat-heading i {
+  display: inline-block;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--vz-gold);
+  box-shadow: 0 0 0 3px #d6bf9618, 0 0 9px #d6bf9699;
+}
+.vizor-shell .vizor-chat-heading .vz-ws-chip {
+  padding: 1px 8px;
+  border-radius: 999px;
+  background: rgba(171, 217, 235, 0.10);
+  border: 1px solid rgba(171, 217, 235, 0.16);
+  color: #9dc6d8;
+  font-size: 10.5px;
+  letter-spacing: 0.4px;
+}
+.vizor-shell .vizor-chat-heading button {
+  border: 1px solid transparent;
+  background: transparent;
+  color: #bcbcc3;
+  font-size: 11px;
+  padding: 3px 10px;
+  border-radius: 999px;
+  transition: all .2s;
+}
+.vizor-shell .vizor-chat-heading button:hover {
+  background: #f5f5f6;
+  color: #242428;
+}
+
+/* Conversation Message Stream */
+.vizor-shell .vizor-messages {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  padding: 16px 22px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  color: #e8ecef;
+  scrollbar-width: thin;
+  scrollbar-color: #ffffff35 transparent;
+}
+.vizor-shell .vizor-messages[hidden] { display: none; }
+
+.vizor-shell .vz-msg {
+  max-width: 88%;
+  padding: 12px 16px;
+  border-radius: 14px;
+  font-size: 13px;
+  line-height: 1.65;
+  animation: vzMsgIn .32s var(--vz-ease) both;
+}
+@keyframes vzMsgIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+
+.vizor-shell .vz-msg.user {
+  align-self: flex-end;
+  background: linear-gradient(145deg, #1b2f3d, #13222d);
+  border: 1px solid rgba(171, 217, 235, .28);
+  color: #f0f7fa;
+  box-shadow: 0 6px 22px #0006;
+}
+.vizor-shell .vz-msg.ai {
+  align-self: flex-start;
+  background: linear-gradient(155deg, rgba(16, 28, 38, .82), rgba(8, 14, 20, .86));
+  border: 1px solid rgba(171, 217, 235, .14);
+  border-top-color: rgba(171, 217, 235, .30);
+  color: #dce8ee;
+}
+.vizor-shell .vz-msg-meta {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 6px;
+  font: 10px var(--vz-mono);
+  letter-spacing: 1px;
+  color: #7f9aa8;
+}
+.vizor-shell .vz-msg-meta i {
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--vz-gold);
+}
+.vizor-shell .vizor-messages table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 10px 0 4px;
+  font-size: 12px;
+}
+.vizor-shell .vizor-messages th,
+.vizor-shell .vizor-messages td {
+  border: 1px solid #ffffff18;
+  padding: 6px 10px;
+  text-align: left;
+}
+.vizor-shell .vizor-messages th {
+  background: #ffffff0c;
+  color: #ecdcb0;
+  font-weight: 500;
+}
+.vizor-shell .vz-inline-card {
+  margin-top: 10px;
+  padding: 10px 14px;
+  border-radius: 3px 12px 3px 12px;
+  background: linear-gradient(115deg, #0d1d29cc, #071018cc);
+  border: 1px solid rgba(214, 191, 150, .28);
+  border-left: 2px solid var(--vz-gold);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+.vizor-shell .vz-inline-card button {
+  padding: 5px 12px;
+  border-radius: 999px;
+  border: 1px solid #d6bf9673;
+  background: linear-gradient(115deg, #d6bf9626, #d6bf960a);
+  color: var(--vz-gold-hi);
+  font-size: 11.5px;
+  white-space: nowrap;
+  transition: all .2s;
+}
+.vizor-shell .vz-inline-card button:hover {
+  border-color: #d6bf96cc;
+  background: linear-gradient(115deg, #d6bf9642, #d6bf9618);
+}
+
+/* Inner Composer Card (matching DSH + Vizor dark card & crisp white submit button) */
+.vizor-shell .vizor-composer {
+  padding: 8px 12px 10px;
+  flex-shrink: 0;
+}
+.vizor-shell .vizor-composer-card {
+  background: linear-gradient(145deg, #202023, #1b1b1e);
+  border: 1px solid #ffffff1a;
+  border-radius: 14px;
+  box-shadow: inset 0 1px 0 #ffffff06;
+  padding: 10px 12px 8px;
+  transition: border-color .2s, box-shadow .2s;
+}
+.vizor-shell .vizor-composer-card:focus-within {
+  border-color: #ffffff38;
+  box-shadow: inset 0 1px 0 #ffffff0b, 0 0 0 2px #ffffff05;
+}
+.vizor-shell .vizor-composer textarea {
+  width: 100%;
+  height: 36px;
+  min-height: 36px;
+  max-height: 100px;
+  border: 0;
+  outline: 0;
+  resize: none;
+  overflow-y: hidden;
+  background: transparent;
+  color: #f0f0f2;
+  caret-color: #ffffff;
+  font: 13px/1.55 var(--vz-font);
+}
+.vizor-shell .vizor-composer textarea::placeholder { color: #9a9aa4; }
+.vizor-shell .vizor-composer-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-top: 6px;
+  padding-top: 6px;
+  border-top: 1px solid #ffffff0d;
+  font-size: 11px;
+  color: #a4a4ae;
+}
+.vizor-shell .vizor-composer-left {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  flex-wrap: nowrap;
+  overflow: hidden;
+}
+.vizor-shell .vz-pill-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 3px 9px;
+  border-radius: 999px;
+  background: #ffffff0c;
+  border: 1px solid #ffffff16;
+  color: #d2dce2;
+  font-size: 11px;
+}
+.vizor-shell .vz-quick-chip {
+  padding: 3px 9px;
+  border-radius: 999px;
+  background: transparent;
+  border: 1px solid #ffffff16;
+  color: #9bb3c2;
+  font-size: 11px;
+  transition: all .2s;
+}
+.vizor-shell .vz-quick-chip:hover {
+  border-color: #d6bf9670;
+  color: #f3e4c6;
+  background: #d6bf9612;
+}
+.vizor-shell .vizor-composer-right {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-shrink: 0;
+}
+.vizor-shell .vz-model-badge {
+  font-family: var(--vz-mono);
+  font-size: 11px;
+  color: #c8cfd6;
+}
+.vizor-shell .vizor-send-primary {
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  border: 1px solid #ffffff;
+  background: #ffffff;
+  color: #242428;
+  font-size: 14px;
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 0 12px #ffffff24;
+  transition: background .18s, transform .15s;
+}
+.vizor-shell .vizor-send-primary:hover {
+  background: #e8e8eb;
+  transform: translateY(-1px);
+}
+.vizor-shell .vizor-composer-telemetry {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 6px 6px 0;
+  font: 10px var(--vz-mono);
+  color: #6d8593;
+  letter-spacing: 0.4px;
+}
+
+/* =========================================================================
+   MEMORIES SUBPAGE (Exact Vizor subpage module-browser & fan-item rows)
+   ========================================================================= */
+.vizor-shell .vizor-memories-stage {
+  position: absolute;
+  inset: 74px 28px 22px 37%;
+  z-index: 12;
+  display: flex;
+  flex-direction: column;
+  color: #d5e3eb;
+  border-top: 1px solid transparent;
+  border-image: linear-gradient(90deg, var(--vz-line-top), #abd9eb12 65%, transparent) 1;
+  padding: 16px 18px 12px;
+  background: linear-gradient(90deg, rgba(4, 10, 18, 0.88), rgba(0, 1, 4, 0.96) 22%);
+  border-radius: 3px 18px;
+  animation: vzSubIn .45s var(--vz-ease) both;
+}
+@keyframes vzSubIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+
+.vizor-shell .module-browser-heading {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 14px;
+}
+.vizor-shell .module-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font: 10px/1.4 var(--vz-font);
+  letter-spacing: 2px;
+  color: var(--vz-ice);
+}
+.vizor-shell .module-eyebrow::before {
+  content: "";
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: var(--vz-ice);
+  box-shadow: 0 0 0 3px #a6c8d818;
+}
+.vizor-shell .vizor-memories-stage h1 {
+  margin: 8px 0 0;
+  font: 300 20px/1.3 var(--vz-font);
+  letter-spacing: 4px;
+  color: #e2edf3;
+}
+.vizor-shell .module-total {
+  font: 200 34px/1 var(--vz-font);
+  letter-spacing: 2px;
+  color: #c4dce5;
+  text-shadow: 0 0 16px #7ac9e530;
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+.vizor-shell .module-total small {
+  display: block;
+  margin-top: 6px;
+  font: 10px/1.2 var(--vz-font);
+  letter-spacing: 1.5px;
+  color: var(--vz-text-3);
+  text-shadow: none;
+}
+.vizor-shell .module-search {
+  margin-top: 16px;
+  height: 36px;
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding: 0 12px;
+  border-radius: 4px;
+  border: 1px solid #97bbcc2e;
+  background: #08121b80;
+  color: var(--vz-text-3);
+}
+.vizor-shell .module-search:focus-within {
+  border-color: #a6c8d866;
+  box-shadow: inset 0 -1px 0 #d6bf9666;
+}
+.vizor-shell .module-search input {
+  width: 100%;
+  min-width: 0;
+  border: 0;
+  outline: 0;
+  background: transparent;
+  color: var(--vz-text);
+  font: 12px var(--vz-font);
+}
+.vizor-shell .module-search input::placeholder { color: var(--vz-text-4); }
+.vizor-shell .module-list-caption {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 16px;
+  padding: 0 2px 10px;
+  border-bottom: 1px solid var(--vz-line);
+  font: 10px var(--vz-font);
+  letter-spacing: 1.5px;
+  color: var(--vz-text-3);
+}
+.vizor-shell .vz-mem-list {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 12px 0;
+}
+.vizor-shell .vz-fan-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  border: 0;
+  background: none;
+  padding: 0;
+  text-align: left;
+  width: 100%;
+}
+.vizor-shell .vz-fan-row .fi-dot {
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: var(--vz-ice);
+  opacity: .75;
+  flex-shrink: 0;
+}
+.vizor-shell .vz-fan-row .fi-index {
+  font: 10px var(--vz-mono);
+  letter-spacing: 1px;
+  color: var(--vz-text-4);
+  width: 22px;
+  flex-shrink: 0;
+}
+.vizor-shell .vz-fan-row .fi-body {
+  flex: 1;
+  min-width: 0;
+  height: 44px;
+  padding: 0 14px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  border-radius: var(--vz-r-row);
+  background: linear-gradient(105deg, #0b1821a8, #060d1270 72%);
+  border: 1px solid #abd9eb12;
+  border-top-color: #abd9eb22;
+  transition: background .25s, border-color .25s, box-shadow .25s;
+}
+.vizor-shell .vz-fan-row .fi-title {
+  font: 400 13px/1.4 var(--vz-font);
+  color: #c9d8e0;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+.vizor-shell .vz-fan-row .fi-tag {
+  flex-shrink: 0;
+  border: 1px solid #d6bf9633;
+  border-radius: var(--vz-r-chip);
+  padding: 1px 8px;
+  font: 10px/1.5 var(--vz-font);
+  letter-spacing: 1px;
+  color: #bfa883;
+}
+.vizor-shell .vz-fan-row:hover .fi-body,
+.vizor-shell .vz-fan-row.active .fi-body {
+  background: linear-gradient(105deg, #122835b8, #0a161e8c 72%);
+  border-color: #abd9eb36;
+  border-top-color: #abd9eb55;
+  box-shadow: inset 2px 0 0 #d6bf96b3;
+}
+.vizor-shell .vz-fan-row:hover .fi-title,
+.vizor-shell .vz-fan-row.active .fi-title { color: #eef6fa; }
+.vizor-shell .vz-fan-row:hover .fi-dot,
+.vizor-shell .vz-fan-row.active .fi-dot { background: var(--vz-gold); box-shadow: 0 0 0 3px #d6bf961a; }
+
+@media (max-width: 1200px) {
+  .vizor-shell .vz-sys-panel, .vizor-shell .vz-weather-panel { width: 210px; }
+  .vizor-shell .vizor-conversation { width: min(680px, calc(100% - 460px)); min-width: 380px; }
+}
+
+::-webkit-scrollbar { width: 6px; height: 6px; }
+::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 99px; }
+</style>
+</head>
+<body>
+
+<!-- ===================== BAIZE LOGIN SCREEN ===================== -->
+<div class="login-screen" id="loginScreen">
+  <div class="login-card">
+    <div style="display:flex;align-items:center;gap:12px;">
+      <div class="brand-badge" style="width:38px;height:38px;font-size:16px;">岗</div>
+      <div>
+        <div style="font-size:17px;font-weight:700;">岗位智造</div>
+        <div style="font-size:12px;color:var(--bz-text-muted);">统一身份认证</div>
+      </div>
+    </div>
+    <div class="stack-xs" id="loginAccountList"></div>
+  </div>
+</div>
+
+<!-- ===================== BAIZE UNIFIED APP SHELL ===================== -->
+<div class="app-shell">
+  <header class="glass-bar">
+    <div class="brand-wrap" onclick="goDefaultMenu()">
+      <div class="brand-badge">岗</div>
+      <span class="brand-title">岗位智造</span>
+    </div>
+
+    <div class="topbar-actions">
+      <select class="bz-select" style="width:auto;height:32px;padding:0 10px;font-size:12px;" onchange="showToast('已切换模型：' + this.value)">
+        <option value="DeepSeek-R1">DeepSeek-R1</option>
+        <option value="Qwen-Max">Qwen-Max</option>
+      </select>
+      <div style="position:relative;" id="accountArea"></div>
+    </div>
+  </header>
+
+  <div class="shell-body">
+    <aside class="glass-panel">
+      <nav class="stack-xs" style="gap:3px;" id="sidebarNav"></nav>
+    </aside>
+
+    <main class="main-viewport">
+      <section class="page-bar" id="pageBar"></section>
+      <section class="page-content" id="pageContent"></section>
+    </main>
+  </div>
+</div>
+
+<div class="modal-backdrop" id="modalBackdrop" onclick="if(event.target===this)closeModal()">
+  <div class="modal-box" id="modalBox"></div>
+</div>
+<div class="toast-wrap" id="toastWrap"></div>
+
+<script>
+/* =========================================================================
+   1. CLEAN MENU CATALOG & BAIZE RBAC DATA
+   ========================================================================= */
+const MENU_CATALOG = [
+  { code: 'hr_qa',        label: '人力问答',       icon: 'M8 10h.01M12 10h.01M16 10h.01M9 16H5a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v8a2 2 0 01-2 2h-5l-5 5v-5z' },
+  { code: 'strategy',     label: '战略拆解',       icon: 'M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z' },
+  { code: 'workflow',     label: '岗位工作流',     icon: 'M4 6h16M4 12h8m-8 6h16M16 12l4 4m0-4l-4 4' },
+  { code: 'roles',        label: '岗位关系图',     icon: 'M21 16V8a2 2 0 00-1-1.73l-7-4a2 2 0 00-2 0l-7 4A2 2 0 003 8v8a2 2 0 001 1.73l7 4a2 2 0 002 0l7-4A2 2 0 0021 16z' },
+  { code: 'deliverables', label: '交付物质检',     icon: 'M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z' },
+  { code: 'okr',          label: 'OKR 评定',       icon: 'M11 3.055A9.001 9.001 0 1020.945 13H11V3.055z' },
+  { code: 'growth',       label: '能力与培养',     icon: 'M12 14l9-5-9-5-9 5 9 5zm0 0l6.16-3.422a12.083 12.083 0 01.665 6.479A11.952 11.952 0 0012 20.055a11.952 11.952 0 00-6.824-2.998 12.078 12.078 0 01.665-6.479L12 14z' },
+  { code: 'connector',    label: '业务连接器',     icon: 'M13.828 10.172a4 4 0 00-5.656 0l-4 4a4 4 0 105.656 5.656l1.102-1.101m-.758-4.899a4 4 0 005.656 0l4-4a4 4 0 00-5.656-5.656l-1.1 1.1' },
+  { code: 'iam',          label: '组织与权限',     icon: 'M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z' }
+];
+
+const SKILL_DIMS = [
+  { key: 'ai_collab',      label: 'AI 工具协同' },
+  { key: 'domain_depth',   label: '专业深度' },
+  { key: 'risk_control',   label: '风险把关' },
+  { key: 'process_opt',    label: '流程优化' },
+  { key: 'cross_team',     label: '跨部协同' },
+  { key: 'strategy_align', label: '战略理解' }
+];
+
+const MBTI_MAP = {
+  NT: { name: '分析思辨型（NT）', types: ['INTJ','INTP','ENTJ','ENTP'], style: '方法论微课 + AI 实战沙盘' },
+  SJ: { name: '规范执行型（SJ）', types: ['ISTJ','ISFJ','ESTJ','ESFJ'], style: 'SOP 节点拆解 + 实操打卡' },
+  NF: { name: '创新探索型（NF）', types: ['INFJ','INFP','ENFJ','ENFP'], style: '案例共创 + 跨部工作坊' },
+  SP: { name: '实战攻坚型（SP）', types: ['ISTP','ISFP','ESTP','ESFP'], style: '真实工单拆解 + 边战边学' }
+};
+
+const MBTI_TITLES = {
+  INTJ:'战略建筑师', INTP:'逻辑架构师', ENTJ:'效能指挥官', ENTP:'变革辩论家',
+  ISTJ:'稳健审计师', ISFJ:'细致守护者', ESTJ:'流程执行官', ESFJ:'协同组织者',
+  INFJ:'洞察提倡者', INFP:'价值调停者', ENFJ:'赋能领航员', ENFP:'创意联结者',
+  ISTP:'精工实干家', ISFP:'敏捷体验师', ESTP:'攻坚行动派', ESFP:'活力推动者'
+};
+
+function getMbtiGroup(t) {
+  for (const [k, v] of Object.entries(MBTI_MAP)) if (v.types.includes(t)) return k;
+  return 'NT';
+}
+
+function createInitialState() {
+  return {
+    ui: {
+      currentUserCode: 'u_admin',
+      activeMenu: 'hr_qa',
+      hrQaView: 'workspace', // workspace | chat | memories
+      hrQaExpanded: false,
+      hrSilkPaused: false,
+      hrMemoryQuery: '',
+      hrGeoExpanded: false,
+      hrActiveSessionId: 's_live',
+      accountMenuOpen: false,
+      selectedWfId: 'wf_contract',
+      selectedNodeKey: 'n3',
+      highlightRoleId: null,
+      wfDiagnosed: false,
+      selectedRoleId: 'r_compliance',
+      roleRightTab: 'load',
+      selected3DNode: null,
+      delivTab: 'list',
+      selectedDelivId: 'd_1',
+      selectedOkrEmp: 'u_emp',
+      okrLeftTab: 'okr',
+      selectedGrowthEmp: 'u_emp',
+      connTab: 'external', // external | hosted
+      iamTab: 'users',     // users | roles | org | models
+      iamSelectedDept: 'ALL'
+    },
+
+    // Baize Organization Tree (Transferred from Baize IamView)
+    departments: [
+      { code: 'GROUP_HQ',   parent: null,       name: '集团总部',       leader: '张明远', headcount: 64 },
+      { code: 'DEPT_COMP',  parent: 'GROUP_HQ', name: '合规与风控部',   leader: '刘红梅', headcount: 18 },
+      { code: 'DEPT_RD',    parent: 'GROUP_HQ', name: '数智化研发中心', leader: '陈工',   headcount: 28 },
+      { code: 'DEPT_FIN',   parent: 'GROUP_HQ', name: '财务共享中心',   leader: '赵敏',   headcount: 10 },
+      { code: 'DEPT_OPS',   parent: 'GROUP_HQ', name: '企业经营运营部', leader: '王芳',   headcount: 8 }
+    ],
+
+    rolesRbac: [
+      { code: 'ROLE_ADMIN',    name: '系统管理员', scope: '全集团全局', menus: ['hr_qa','strategy','workflow','roles','deliverables','okr','growth','connector','iam'], dataScope: 'ALL', sodReadonly: false },
+      { code: 'ROLE_LEADER',   name: '部门领导',   scope: '本板块及下属部门', menus: ['hr_qa','strategy','workflow','roles','deliverables','okr','growth'], dataScope: 'DEPT_TREE', sodReadonly: false },
+      { code: 'ROLE_EMPLOYEE', name: '岗位员工',   scope: '本人及关联节点', menus: ['hr_qa','workflow','roles','deliverables','okr','growth'], dataScope: 'SELF', sodReadonly: false }
+    ],
+
+    hrMessages: [
+      {
+        role: 'ai',
+        text: '你好，我是岗位智造人力智能助手。你可以直接询问岗位负荷、工作流空转、交付物 AI 质检、OKR 评定或个人 MBTI 能力培养建议。',
+        table: null,
+        card: null
+      }
+    ],
+
+    hrSessions: [
+      {
+        id: 's_live',
+        title: '实时人力与组织协同会话',
+        tag: '当前会话',
+        time: '12-24 16:10',
+        messages: null
+      },
+      {
+        id: 's_load',
+        title: '合同合规岗负荷过重原因与 AI 预审减负测算',
+        tag: '岗位负荷',
+        time: '12-23 15:42',
+        messages: [
+          { role: 'user', text: '分析当前各岗位负荷，哪些岗位工作量过重？', table: null, card: null },
+          {
+            role: 'ai',
+            text: '监测 4 个核心岗位，其中「合同合规专员」综合负荷指数 1.38（过载），月均工时 221h，同时挂载 4 条跨部门流程。启用 AI 预审直通后预计降至 0.89。',
+            table: [
+              ['岗位名称', '负荷指数', '并发流程', 'AI 判定'],
+              ['合同合规专员', '1.38', '4 条', '过载'],
+              ['研发架构负责', '1.08', '3 条', '饱和'],
+              ['财务复核专员', '0.82', '2 条', '均衡'],
+              ['数字化产品经理', '0.61', '2 条', '富余']
+            ],
+            card: { tag: '岗位负荷分析', summary: '合同合规专员 · 负荷 1.38（过载）', menu: 'roles', btnLabel: '查看 3D 岗位图' }
+          }
+        ]
+      },
+      {
+        id: 's_wf',
+        title: '采购合同评审流法务与财务串行空转诊断',
+        tag: '流程诊断',
+        time: '12-22 11:18',
+        messages: [
+          { role: 'user', text: '诊断采购合同工作流是否存在单节点快但流程空转？', table: null, card: null },
+          {
+            role: 'ai',
+            text: '「采购合同合规评审流程」纯作业耗时仅 3.5h，但节点间等待空转达 53.7h（空转占比 94%），主要卡在合规审查→法务复核（26h）与法务→财务串行交接（22h）。建议改为法务 ∥ 财务并行终审。',
+            table: null,
+            card: { tag: '工作流过程诊断', summary: '纯作业 3.5h · 等待空转 53.7h（94%）', menu: 'workflow', btnLabel: '前往工作流优化' }
+          }
+        ]
+      },
+      {
+        id: 's_okr',
+        title: '林致远 Q4 OKR、并发滞留修正与 MBTI 靶向培养计划',
+        tag: 'OKR 与培养',
+        time: '12-21 09:35',
+        messages: [
+          { role: 'user', text: '汇总林致远本周期 OKR、交付物 AI 质检与并发修正滞留时间', table: null, card: null },
+          {
+            role: 'ai',
+            text: '林致远（INTJ）本周期交付物 AI 质检均分 8.4 / 10；原始平均滞留 1.80 天，同期平均并发 3.0 项任务，并发修正后有效滞留 1.04 天（效率优良）。能力短板聚焦在「AI 工具协同」与「跨部协同」。',
+            table: null,
+            card: { tag: 'OKR 与能力评定', summary: 'AI 质检 8.4 · 并发修正滞留 1.04 天 · 档位 A', menu: 'okr', btnLabel: '进入 OKR 评定' }
+          }
+        ]
+      }
+    ],
+
+    hrStreamRows: [
+      { at: '16:12:04', load: 1.38, idle: 94, qc: 8.8 },
+      { at: '16:12:01', load: 1.38, idle: 94, qc: 8.8 },
+      { at: '16:11:58', load: 1.36, idle: 92, qc: 8.7 },
+      { at: '16:11:55', load: 1.35, idle: 91, qc: 8.6 },
+      { at: '16:11:52', load: 1.37, idle: 93, qc: 8.8 },
+      { at: '16:11:49', load: 1.38, idle: 94, qc: 8.7 }
+    ],
+
+    users: {
+      u_admin:  { userCode: 'u_admin',  username: 'chen.sys', displayName: '陈工',   roleCode: 'ROLE_ADMIN',    deptCode: 'DEPT_RD',   dept: '数智化研发中心', jobTitle: '平台架构师', badge: '陈', status: 'ACTIVE' },
+      u_leader: { userCode: 'u_leader', username: 'zhang.my', displayName: '张明远', roleCode: 'ROLE_LEADER',   deptCode: 'GROUP_HQ',  dept: '集团总部',       jobTitle: '企业管理总监', badge: '张', status: 'ACTIVE' },
+      u_emp:    { userCode: 'u_emp',    username: 'lin.zy',   displayName: '林致远', roleCode: 'ROLE_EMPLOYEE', deptCode: 'DEPT_COMP', dept: '合规与风控部',   jobTitle: '合同合规专员', badge: '林', status: 'ACTIVE' },
+      u_xu:     { userCode: 'u_xu',     username: 'xu.wq',    displayName: '许婉清', roleCode: 'ROLE_EMPLOYEE', deptCode: 'DEPT_RD',   dept: '数智化研发中心', jobTitle: '研发架构负责', badge: '许', status: 'ACTIVE' },
+      u_zhao:   { userCode: 'u_zhao',   username: 'zhao.m',   displayName: '赵敏',   roleCode: 'ROLE_EMPLOYEE', deptCode: 'DEPT_FIN',  dept: '财务共享中心',   jobTitle: '财务复核专员', badge: '赵', status: 'ACTIVE' }
+    },
+
+    // Strategy
+    strategyText: '2026 年度集团战略规划：\n1. 推进 AI 赋能核心业务过程，压缩采购合同评审与数字化项目交付端到端周期 35% 以上；\n2. 设立“AI 合同风控架构师”职责，常规条款交由 AI 初筛，法务与财务由串行改为并行终审；\n3. 建立基于交付物 AI 质检、并发滞留效率与 OKR 的岗位能力评定及靶向培养闭环。',
+    strategyDraft: {
+      roles: [
+        { id: 'dr_1', name: 'AI 合同风控架构师', family: '职能风控 · O6', summary: '编排合同 AI 质检规则、把关重大非标条款与并行审批流程', adopt: true },
+        { id: 'dr_2', name: '智能研发效能工程师', family: '专业技术 · P6', summary: '维护需求 AI 质检标准与多端并行敏捷交付流程', adopt: true },
+        { id: 'dr_3', name: '经营数智参谋专员',   family: '综合管理 · O5', summary: '通过 ERP 连接器聚合台账并输出经营偏差预警', adopt: false }
+      ],
+      workflows: [
+        { id: 'dw_1', name: '采购合同 AI 并行合规评审流', nodes: 6, summary: '业务发起 → AI 初筛 → 合规审查 → [法务 ∥ 财务] → 审批归档', adopt: true },
+        { id: 'dw_2', name: '数字化需求 AI 质检交付流',   nodes: 6, summary: '需求评审 → AI 质检 → 方案定稿 → [前端 ∥ 后端 ∥ 评测] → 发布', adopt: true }
+      ]
+    },
+
+    // Workflows
+    workflows: {
+      wf_contract: {
+        id: 'wf_contract', name: '采购合同合规评审流程',
+        nodes: [
+          { key: 'n1', name: '采购业务发起', roleId: 'r_biz',        color: '#2563eb', type: 'HUMAN',  workH: 0.5, x: 20,  y: 92, connector: 'OA_CONTRACT', deliverable: '采购合同初稿', qcId: 'd_4' },
+          { key: 'n2', name: 'AI 条款初筛',  roleId: 'r_ai',         color: '#0284c7', type: 'AI',     workH: 0.1, x: 215, y: 92, connector: 'AI_ENGINE',   deliverable: '条款初筛报告', qcId: 'd_1' },
+          { key: 'n3', name: '合规专员审查', roleId: 'r_compliance', color: '#ea580c', type: 'HYBRID', workH: 0.8, x: 410, y: 92, connector: 'OA_CONTRACT', deliverable: '风险研判意见书', qcId: 'd_1' },
+          { key: 'n4', name: '法务复核',     roleId: 'r_legal',      color: '#d97706', type: 'HUMAN',  workH: 1.0, x: 615, y: 92, connector: 'OA_CONTRACT', deliverable: '法务合规意见单', qcId: 'd_3' },
+          { key: 'n5', name: '财务复核',     roleId: 'r_finance',    color: '#059669', type: 'HUMAN',  workH: 0.8, x: 810, y: 92, connector: 'FIN_ERP',     deliverable: '预算核验单', qcId: 'd_3' },
+          { key: 'n6', name: '审批归档',     roleId: 'r_leader',     color: '#475569', type: 'HUMAN',  workH: 0.3, x: 1005, y: 92, connector: 'OA_CONTRACT', deliverable: '终审归档件', qcId: null }
+        ],
+        edges: [
+          { from: 'n1', to: 'n2', waitH: 0.2 },
+          { from: 'n2', to: 'n3', waitH: 1.5 },
+          { from: 'n3', to: 'n4', waitH: 26.0, bottleneck: true },
+          { from: 'n4', to: 'n5', waitH: 22.0, bottleneck: true },
+          { from: 'n5', to: 'n6', waitH: 4.0 }
+        ]
+      },
+      wf_rd: {
+        id: 'wf_rd', name: '数字化项目发布流程',
+        nodes: [
+          { key: 'r1', name: '产品方案评审', roleId: 'r_pm',      color: '#2563eb', type: 'HUMAN',  workH: 2.0, x: 20,  y: 92, connector: 'FEISHU_DOC', deliverable: '需求说明书 PRD', qcId: 'd_2' },
+          { key: 'r2', name: 'AI 需求质检',  roleId: 'r_ai',      color: '#0284c7', type: 'AI',     workH: 0.1, x: 225, y: 92, connector: 'AI_ENGINE',  deliverable: '需求质检评分卡', qcId: 'd_2' },
+          { key: 'r3', name: '技术方案定稿', roleId: 'r_rd_lead', color: '#ea580c', type: 'HYBRID', workH: 3.0, x: 430, y: 92, connector: 'GITLAB_DEV', deliverable: '系统架构方案', qcId: 'd_2' },
+          { key: 'r4', name: '前端开发',     roleId: 'r_fe',      color: '#059669', type: 'HYBRID', workH: 12,  x: 685, y: 24, connector: 'GITLAB_DEV', deliverable: '前端 MR 与单测', qcId: 'd_2' },
+          { key: 'r5', name: '服务端开发',   roleId: 'r_be',      color: '#d97706', type: 'HYBRID', workH: 14,  x: 685, y: 92, connector: 'GITLAB_DEV', deliverable: '服务端接口报告', qcId: 'd_2' },
+          { key: 'r6', name: '质量评测',     roleId: 'r_qa',      color: '#0891b2', type: 'HYBRID', workH: 6.0, x: 685, y: 160, connector: 'GITLAB_DEV', deliverable: '自动化验收报告', qcId: 'd_2' },
+          { key: 'r7', name: '上线发布',     roleId: 'r_rd_lead', color: '#475569', type: 'HUMAN',  workH: 1.0, x: 930, y: 92, connector: 'GITLAB_DEV', deliverable: '生产变更上线单', qcId: null }
+        ],
+        edges: [
+          { from: 'r1', to: 'r2', waitH: 0.1 }, { from: 'r2', to: 'r3', waitH: 1.0 },
+          { from: 'r3', to: 'r4', waitH: 1.5 }, { from: 'r3', to: 'r5', waitH: 1.5 }, { from: 'r3', to: 'r6', waitH: 2.0 },
+          { from: 'r4', to: 'r7', waitH: 1.0 }, { from: 'r5', to: 'r7', waitH: 1.0 }, { from: 'r6', to: 'r7', waitH: 1.0 }
+        ]
+      }
+    },
+
+    // Roles & 3D Relations
+    rolesCatalog: {
+      r_compliance: {
+        id: 'r_compliance', name: '合同合规专员', family: '职能风控 · O5',
+        workloadIndex: 1.38, workloadLevel: '过载', concurrentFlows: 4, monthlyTasks: 68, stdHours: 160, actualHours: 221,
+        loadAdvice: '同时挂载 4 条跨部门流程，58% 工时耗在初筛与催办。启用 AI 预审直通后负荷可降至 0.89。',
+        jd: ['AI 自动初筛 12 类常规合同条款', '重大非标协议终局风险把关', '维护集团风控质检规则库'],
+        capabilityTarget: { ai_collab: 84, domain_depth: 82, risk_control: 88, process_opt: 80, cross_team: 82, strategy_align: 76 },
+        relations3D: {
+          workflows: ['采购合同评审流', '招采标书风控流', '补充协议审批流', '供应商准入流'],
+          tasks: ['风险研判书', 'AI 规则库', '招采红线核验', '补充协议审定'],
+          peers: ['法务复核', '财务复核', '采购业务'],
+          systems: ['OA 连接器', '财务 ERP', 'AI 质检引擎']
+        }
+      },
+      r_rd_lead: {
+        id: 'r_rd_lead', name: '研发架构负责', family: '专业技术 · P7',
+        workloadIndex: 1.08, workloadLevel: '饱和', concurrentFlows: 3, monthlyTasks: 32, stdHours: 160, actualHours: 173,
+        loadAdvice: '负荷饱和，接入 AI 需求质检后已压缩 42% 需求返工。',
+        jd: ['把关核心技术架构与高可用设计', '审定 AI 需求质检与上线质量红线', '统筹多端并行交付'],
+        capabilityTarget: { ai_collab: 88, domain_depth: 90, risk_control: 82, process_opt: 84, cross_team: 80, strategy_align: 78 },
+        relations3D: {
+          workflows: ['数字化项目发布流', '生产应急变更流', '技术架构评审流'],
+          tasks: ['系统架构方案', '核心代码评审', '变更上线单'],
+          peers: ['产品经理', '前端开发', '服务端开发', '质量评测'],
+          systems: ['GitLab 连接器', '飞书文档', 'AI 质检引擎']
+        }
+      },
+      r_finance: {
+        id: 'r_finance', name: '财务复核专员', family: '综合财务 · O5',
+        workloadIndex: 0.82, workloadLevel: '均衡', concurrentFlows: 2, monthlyTasks: 44, stdHours: 160, actualHours: 131,
+        loadAdvice: '负荷均衡，建议与法务由串行改为并行复核以压缩周期。',
+        jd: ['核验合同预算科目与付款合规性', '联动财务共享连接器校验信用'],
+        capabilityTarget: { ai_collab: 76, domain_depth: 86, risk_control: 86, process_opt: 74, cross_team: 76, strategy_align: 72 },
+        relations3D: {
+          workflows: ['采购合同评审流', '预算执行核验流'],
+          tasks: ['预算核验单', '月度对账单'],
+          peers: ['合同合规专员', '法务复核'],
+          systems: ['财务共享 ERP', 'OA 连接器']
+        }
+      },
+      r_pm: {
+        id: 'r_pm', name: '数字化产品经理', family: '业务规划 · P6',
+        workloadIndex: 0.61, workloadLevel: '富余', concurrentFlows: 2, monthlyTasks: 19, stdHours: 160, actualHours: 98,
+        loadAdvice: 'AI 辅助撰写 PRD 释放 38% 工时，可承接跨部门流程优化任务。',
+        jd: ['输出结构化产品需求说明书', '结合 AI 需求质检补齐边界与验收口径'],
+        capabilityTarget: { ai_collab: 86, domain_depth: 80, risk_control: 74, process_opt: 86, cross_team: 88, strategy_align: 86 },
+        relations3D: {
+          workflows: ['数字化项目发布流', '流程优化提案流'],
+          tasks: ['需求说明书 PRD', '调研分析报告'],
+          peers: ['研发架构负责', '质量评测', '业务部门'],
+          systems: ['飞书文档', 'AI 质检引擎']
+        }
+      }
+    },
+
+    // Deliverables & QC Rules
+    qcRules: [
+      { id: 'qr_1', name: '合同合规审查规则', roleName: '合同合规专员', passScore: 8.0, dims: [{ name: '风险条款完整度', w: 40 }, { name: '合规红线校验', w: 35 }, { name: '修订可落地性', w: 25 }] },
+      { id: 'qr_2', name: '产品需求文档规则', roleName: '数字化产品经理', passScore: 8.0, dims: [{ name: '需求完整度', w: 35 }, { name: '技术可行性', w: 35 }, { name: '验收清晰度', w: 30 }] },
+      { id: 'qr_3', name: '财务预算核验规则', roleName: '财务复核专员', passScore: 8.5, dims: [{ name: '预算科目准确', w: 50 }, { name: '付款节点合规', w: 50 }] }
+    ],
+
+    deliverables: [
+      {
+        id: 'd_1', title: '《智慧能源设备采购合同·风险研判书》', workflowName: '采购合同合规评审流程', nodeName: '合规专员审查',
+        empCode: 'u_emp', empName: '林致远', sourceType: 'CONNECTOR', sourceLabel: 'OA 连接器', time: '12-23 14:20',
+        score: 8.8, pass: true,
+        summary: '识别 12 类商务条款与 2 处重大隐性违约风险，修订意见可直接执行。',
+        dims: [{ name: '风险条款完整度', score: 9.2, ok: true }, { name: '合规红线校验', score: 8.8, ok: true }, { name: '修订可落地性', score: 8.3, ok: true }],
+        issues: ['第 18 条补充协议延期免责建议补充量化天数上限。']
+      },
+      {
+        id: 'd_2', title: '《一体机系统需求说明书 PRD v2.1》', workflowName: '数字化项目发布流程', nodeName: 'AI 需求质检',
+        empCode: 'u_xu', empName: '许婉清', sourceType: 'CONNECTOR', sourceLabel: '飞书文档', time: '12-22 17:05',
+        score: 8.5, pass: true,
+        summary: '项目目标清晰，技术约束明确，核心交付路径可执行。',
+        dims: [{ name: '需求完整度', score: 9.2, ok: true }, { name: '技术可行性', score: 8.8, ok: true }, { name: '验收清晰度', score: 7.4, ok: false }],
+        issues: ['上线降级与异常回滚口径尚未补全。']
+      },
+      {
+        id: 'd_3', title: '《Q4 招采补充协议合规意见单》', workflowName: '招采标书风控流', nodeName: '合规专员审查',
+        empCode: 'u_emp', empName: '林致远', sourceType: 'UPLOAD', sourceLabel: '节点上传', time: '12-20 10:15',
+        score: 7.4, pass: false,
+        summary: '常规条款无误，但履约保函自动续期风险未充分展开。',
+        dims: [{ name: '风险条款完整度', score: 7.6, ok: false }, { name: '合规红线校验', score: 7.8, ok: false }, { name: '修订可落地性', score: 6.8, ok: false }],
+        issues: ['缺少保函到期前 30 日续期触发约束条款。']
+      },
+      {
+        id: 'd_4', title: '《城西场站维保外包合同审查报告》', workflowName: '采购合同合规评审流程', nodeName: '合规专员审查',
+        empCode: 'u_emp', empName: '林致远', sourceType: 'CONNECTOR', sourceLabel: 'OA 连接器', time: '12-18 16:40',
+        score: 9.1, pass: true,
+        summary: '维保 SLA 违约金梯度审查完整，风险摘要被法务财务直接复用。',
+        dims: [{ name: '风险条款完整度', score: 9.4, ok: true }, { name: '合规红线校验', score: 9.0, ok: true }, { name: '修订可落地性', score: 8.9, ok: true }],
+        issues: []
+      }
+    ],
+
+    // Employees OKR + Dwell + MBTI + Radar + Trainings
+    employees: {
+      u_emp: {
+        empCode: 'u_emp', name: '林致远', roleId: 'r_compliance', dept: '合规与风控部', mbti: 'INTJ',
+        mbtiScores: { I: 74, N: 81, T: 78, J: 69 },
+        okrs: [
+          { o: 'O1：依托 AI 初筛与规则沉淀，压缩合同评审端到端周期', krs: [
+            { code: 'KR1', text: '建立 12 类合同 AI 质检规则，常规初筛耗时压缩 60%', pct: 92, note: '已完成 11 类上线，单份初筛降至 12 分钟' },
+            { code: 'KR2', text: '重大非标条款拦截率 ≥ 98%，推动法务财务并行终审', pct: 78, note: '当前拦截率 95.6%' }
+          ]}
+        ],
+        dwellItems: [
+          { wf: '采购合同评审流', node: '合规专员审查', rawDays: 2.4, concurrency: 4 },
+          { wf: '招采标书风控流', node: '标书红线核验', rawDays: 1.8, concurrency: 3 },
+          { wf: '补充协议审批流', node: '非标条款审定', rawDays: 1.2, concurrency: 2 }
+        ],
+        review: { grade: 'A', verdict: '达到岗位要求', comment: '多线高并发负荷下交付物 AI 质检均分优秀，并发修正效率高。', bias: 1.2, submitted: false },
+        radarScores: { ai_collab: 72, domain_depth: 84, risk_control: 79, process_opt: 70, cross_team: 68, strategy_align: 76 },
+        trainings: [
+          { id: 't1', title: 'AI 合同风控规则编排实战', reason: 'AI 工具协同短板', hours: 4, status: 'PENDING', deltas: { ai_collab: 12, risk_control: 8 }, completedAt: null },
+          { id: 't2', title: '跨部门并行审批协同工作坊', reason: '流程优化 / 跨部协同', hours: 3, status: 'PENDING', deltas: { process_opt: 10, cross_team: 12 }, completedAt: null },
+          { id: 't3', title: '重大非标合同隐性风险案例课', reason: '专业深度巩固', hours: 3, status: 'COMPLETED', deltas: { risk_control: 6, domain_depth: 4 }, completedAt: '2026-11-18' }
+        ]
+      },
+      u_xu: {
+        empCode: 'u_xu', name: '许婉清', roleId: 'r_rd_lead', dept: '数智化研发中心', mbti: 'ENTJ',
+        mbtiScores: { I: 32, N: 84, T: 82, J: 86 },
+        okrs: [
+          { o: 'O1：搭建研发 AI 需求质检与并行交付机制', krs: [
+            { code: 'KR1', text: '全研发线接入 AI 需求质检，返工率下降 40%', pct: 95, note: '已完成接入，返工率下降 42%' },
+            { code: 'KR2', text: '多端并行交付周期缩短 30%', pct: 88, note: '一体机项目按并行流交付' }
+          ]}
+        ],
+        dwellItems: [
+          { wf: '数字化项目发布流', node: '技术方案定稿', rawDays: 1.5, concurrency: 3 },
+          { wf: '技术架构评审流',   node: '架构安全把关', rawDays: 0.9, concurrency: 2 }
+        ],
+        review: { grade: 'S', verdict: '超越岗位要求', comment: '交付质量领先，沉淀 AI 需求质检标准。', bias: 2.0, submitted: true },
+        radarScores: { ai_collab: 90, domain_depth: 88, risk_control: 84, process_opt: 86, cross_team: 82, strategy_align: 82 },
+        trainings: [
+          { id: 'tx1', title: '企业级大模型架构安全治理', reason: '战略方向对齐', hours: 4, status: 'COMPLETED', deltas: { domain_depth: 5, ai_collab: 4 }, completedAt: '2026-12-05' }
+        ]
+      }
+    },
+
+    // Baize Ontology Dual-Mode Business Connectors
+    connectors: [
+      { code: 'OA_CONTRACT', name: '泛微 OA 合同审批', category: 'OA', protocol: 'REST_API', accessMode: 'BIDIRECTIONAL', authType: 'BEARER_TOKEN', baseUrl: 'https://oa.group.internal/api/v2', queryEndpoint: 'GET /workflow/deliverables', writeEndpoint: 'POST /workflow/callback', boundObject: 'ContractDeliverable', boundNode: '合同合规评审 · 发起/审查/归档', masked: ['bank_account', 'id_card'], status: 'ACTIVE', syncedCount: 142, mappings: ['contract_doc → deliverable_file', 'handler_no → emp_code', 'arrived_at → node_dwell'] },
+      { code: 'GITLAB_DEV',  name: '私有化 GitLab 研发', category: 'DEVOPS', protocol: 'WEBHOOK', accessMode: 'READ_ONLY', authType: 'BEARER_TOKEN', baseUrl: 'https://git.group.internal/api/v4', queryEndpoint: 'POST /hooks/mr-events', writeEndpoint: '—', boundObject: 'CodeMergeRequest', boundNode: '项目发布 · 开发/评测', masked: ['access_token'], status: 'ACTIVE', syncedCount: 318, mappings: ['mr_diff → deliverable_file', 'author → emp_code', 'merged_at → node_dwell'] },
+      { code: 'FIN_ERP',     name: '用友财务共享 ERP', category: 'ERP', protocol: 'REST_API', accessMode: 'READ_ONLY', authType: 'BEARER_TOKEN', baseUrl: 'https://erp.group.internal/fin', queryEndpoint: 'GET /budget/audit-records', writeEndpoint: '—', boundObject: 'BudgetAuditSheet', boundNode: '合同合规评审 · 财务复核', masked: ['tax_no'], status: 'ACTIVE', syncedCount: 86, mappings: ['audit_sheet → deliverable_file', 'auditor_id → emp_code'] },
+      { code: 'FEISHU_DOC',  name: '飞书云文档与项目', category: 'COLLAB', protocol: 'REST_API', accessMode: 'BIDIRECTIONAL', authType: 'OAUTH2', baseUrl: 'https://open.feishu.cn/open-apis', queryEndpoint: 'GET /drive/v1/files', writeEndpoint: 'POST /im/v1/messages', boundObject: 'ProductPrdDoc', boundNode: '项目发布 · 方案评审', masked: ['mobile'], status: 'ACTIVE', syncedCount: 94, mappings: ['doc_token → deliverable_file', 'owner_id → emp_code'] }
+    ],
+
+    hostedModels: [
+      { code: 'HOSTED_TRAINING', name: '线下培训签到与考核轻台账', domain: '人才培养', fields: ['员工姓名','课程名称','学时','验收分'], count: 64 },
+      { code: 'HOSTED_RISK_CASE', name: '非标合同隐性风险案例库', domain: '合规风控', fields: ['案例编号','条款类型','风险等级','应对策略'], count: 38 }
+    ],
+
+    modelsConfig: [
+      { id: 'm1', name: 'DeepSeek-R1', provider: '内网 vLLM', endpoint: 'http://10.12.0.8:8000/v1', status: 'ACTIVE' },
+      { id: 'm2', name: 'Qwen-Max',    provider: '集团模型网关', endpoint: 'https://llm.group.internal/v1', status: 'ACTIVE' }
+    ]
+  };
+}
+
+let state = createInitialState();
+
+/* =========================================================================
+   2. CORE HELPERS
+   ========================================================================= */
+function getCurrentUser() { return state.users[state.ui.currentUserCode]; }
+function getCurrentRoleRbac() { return state.rolesRbac.find(r => r.code === getCurrentUser().roleCode); }
+function hasMenu(code) { return getCurrentRoleRbac().menus.includes(code); }
+function isLeaderOrAdmin() { return getCurrentUser().roleCode !== 'ROLE_EMPLOYEE'; }
+
+function calcAdjDwell(raw, conc) { return +(raw / (1 + 0.35 * Math.max(0, conc - 1))).toFixed(2); }
+function calcEmpDwellSummary(emp) {
+  const items = emp.dwellItems || [];
+  if (!items.length) return { rawAvg: 0, adjAvg: 0, concAvg: 1 };
+  return {
+    rawAvg: +(items.reduce((s, i) => s + i.rawDays, 0) / items.length).toFixed(2),
+    concAvg: +(items.reduce((s, i) => s + i.concurrency, 0) / items.length).toFixed(1),
+    adjAvg: +(items.reduce((s, i) => s + calcAdjDwell(i.rawDays, i.concurrency), 0) / items.length).toFixed(2)
+  };
+}
+function calcEmpQcAvg(code) {
+  const list = state.deliverables.filter(d => d.empCode === code);
+  return list.length ? +(list.reduce((s, d) => s + d.score, 0) / list.length).toFixed(1) : 8.5;
+}
+function calcMatchRate(scores, target) {
+  return Math.round((SKILL_DIMS.reduce((s, d) => s + Math.min(1, (scores[d.key] || 0) / Math.max(1, target[d.key] || 1)), 0) / SKILL_DIMS.length) * 100);
+}
+function calcWorkflowTiming(wf) {
+  const workTotal = +wf.nodes.reduce((s, n) => s + n.workH, 0).toFixed(1);
+  const waitTotal = +wf.edges.reduce((s, e) => s + e.waitH, 0).toFixed(1);
+  const total = +(workTotal + waitTotal).toFixed(1);
+  return { workTotal, waitTotal, total, idlePct: total ? Math.round((waitTotal / total) * 100) : 0 };
+}
+
+/* =========================================================================
+   3. SHELL RENDERERS (Ultra-Clean Sidebar, Zero Menu Badges)
+   ========================================================================= */
+function renderAccountArea() {
+  const u = getCurrentUser();
+  const rbac = getCurrentRoleRbac();
+  document.getElementById('accountArea').innerHTML = `
+    <button type="button" class="glass-pill" onclick="toggleAccountMenu()">
+      <span style="width:22px;height:22px;border-radius:6px;background:var(--bz-accent-soft);color:var(--bz-accent);font-weight:600;font-size:11px;display:inline-flex;align-items:center;justify-content:center;">${u.badge}</span>
+      <span style="font-size:12.5px;font-weight:600;">${u.displayName}</span>
+      <span style="font-size:11.5px;color:var(--bz-text-muted);">${rbac.name}</span>
+    </button>
+    ${state.ui.accountMenuOpen ? `
+      <div class="account-dropdown">
+        <div style="padding:8px 10px;border-bottom:1px solid var(--bz-border);">
+          <strong style="font-size:13px;">${u.displayName}</strong>
+          <div style="font-size:11.5px;color:var(--bz-text-muted);">${u.dept} · ${u.jobTitle}</div>
+        </div>
+        <div style="padding:6px 4px;border-bottom:1px solid var(--bz-border);">
+          ${['u_admin','u_leader','u_emp'].map(uid => {
+            const acc = state.users[uid];
+            const ar = state.rolesRbac.find(r => r.code === acc.roleCode);
+            return `
+              <button class="nav-item ${acc.userCode === u.userCode ? 'active' : ''}" style="padding:7px 8px;font-size:12px;" onclick="switchAccount('${uid}')">
+                <span>${acc.displayName}</span>
+                <span style="margin-left:auto;font-size:11px;color:var(--bz-text-muted);">${ar.name}</span>
+              </button>
+            `;
+          }).join('')}
+        </div>
+        <div style="padding-top:4px;">
+          <button class="nav-item" style="padding:7px 10px;font-size:12px;color:var(--danger);" onclick="openLoginScreen()">退出登录</button>
+        </div>
+      </div>
+    ` : ''}
+  `;
+}
+
+function renderSidebar() {
+  const visible = MENU_CATALOG.filter(m => hasMenu(m.code));
+  if (!hasMenu(state.ui.activeMenu) && visible.length) state.ui.activeMenu = visible[0].code;
+
+  document.getElementById('sidebarNav').innerHTML = visible.map(m => `
+    <button class="nav-item ${state.ui.activeMenu === m.code ? 'active' : ''}" onclick="setMenu('${m.code}')">
+      <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.85">
+        <path stroke-linecap="round" stroke-linejoin="round" d="${m.icon}"/>
+      </svg>
+      <span>${m.label}</span>
+    </button>
+  `).join('');
+}
+
+function setPageBar(title, leftHtml = '', rightHtml = '') {
+  document.getElementById('pageBar').innerHTML = `
+    <div style="display:flex;align-items:center;gap:14px;">
+      <h1 class="page-title">${title}</h1>
+      ${leftHtml}
+    </div>
+    <div style="display:flex;align-items:center;gap:8px;">${rightHtml}</div>
+  `;
+}
+
+/* =========================================================================
+   4. VIEW 1: STRATEGY (/strategy)
+   ========================================================================= */
+function renderStrategyView() {
+  const rCnt = state.strategyDraft.roles.filter(r => r.adopt).length;
+  const wCnt = state.strategyDraft.workflows.filter(w => w.adopt).length;
+
+  setPageBar('战略拆解', '', `<button class="bz-btn-primary" onclick="runStrategyDecompose()">✦ AI 拆解</button>`);
+
+  document.getElementById('pageContent').innerHTML = `
+    <div class="grid-21" style="align-items:start;">
+      <div class="bz-surface stack-sm">
+        <div class="sec-title">组织战略规划</div>
+        <textarea class="bz-textarea" id="strategyTextarea" style="min-height:260px;">${state.strategyText}</textarea>
+      </div>
+
+      <div class="bz-surface stack-md">
+        <div class="sec-head" style="margin-bottom:0;">
+          <div class="sec-title">拆解结果（采用 / 不采用）</div>
+          <button class="bz-btn-primary bz-btn-sm" onclick="applyStrategySelection()">应用已选（${rCnt} 岗 · ${wCnt} 流）</button>
+        </div>
+
+        <div class="stack-xs">
+          <div style="font-size:12px;color:var(--bz-text-muted);">建议岗位</div>
+          ${state.strategyDraft.roles.map(r => `
+            <div class="bz-card-soft" style="display:flex;align-items:center;justify-content:space-between;gap:12px;">
+              <div>
+                <div style="font-weight:600;font-size:13px;">${r.name} <span class="bz-tag" style="margin-left:6px;">${r.family}</span></div>
+                <div style="font-size:12px;color:var(--bz-text-muted);margin-top:2px;">${r.summary}</div>
+              </div>
+              <label class="switch">
+                <input type="checkbox" ${r.adopt ? 'checked' : ''} onchange="toggleDraftItem('roles','${r.id}',this.checked)" />
+                <span class="slider"></span>
+              </label>
+            </div>
+          `).join('')}
+        </div>
+
+        <div class="stack-xs">
+          <div style="font-size:12px;color:var(--bz-text-muted);">建议工作流</div>
+          ${state.strategyDraft.workflows.map(w => `
+            <div class="bz-card-soft" style="display:flex;align-items:center;justify-content:space-between;gap:12px;">
+              <div>
+                <div style="font-weight:600;font-size:13px;">${w.name}</div>
+                <div style="font-size:12px;color:var(--bz-text-muted);margin-top:2px;">${w.summary}</div>
+              </div>
+              <label class="switch">
+                <input type="checkbox" ${w.adopt ? 'checked' : ''} onchange="toggleDraftItem('workflows','${w.id}',this.checked)" />
+                <span class="slider"></span>
+              </label>
+            </div>
+          `).join('')}
+        </div>
+      </div>
+    </div>
+  `;
+}
+
+/* =========================================================================
+   5. VIEW 2: WORKFLOW (/workflow)
+   ========================================================================= */
+function renderWorkflowSVG(wf) {
+  const w = 1160, h = 216, nodeW = 148, nodeH = 50;
+  const map = {};
+  wf.nodes.forEach(n => map[n.key] = n);
+
+  const edgesSvg = wf.edges.map(e => {
+    const a = map[e.from], b = map[e.to];
+    if (!a || !b) return '';
+    const x1 = a.x + nodeW, y1 = a.y + nodeH / 2, x2 = b.x, y2 = b.y + nodeH / 2, mx = (x1 + x2) / 2;
+    const isWarn = e.bottleneck;
+    const stroke = isWarn ? '#dc2626' : '#94a3b8';
+    return `
+      <path d="M ${x1} ${y1} C ${mx} ${y1}, ${mx} ${y2}, ${x2} ${y2}" fill="none" stroke="${stroke}" stroke-width="${isWarn ? 2.2 : 1.5}" ${isWarn ? 'stroke-dasharray="5 3"' : ''}/>
+      <circle cx="${x2}" cy="${y2}" r="3" fill="${stroke}"/>
+      <g transform="translate(${mx}, ${(y1 + y2) / 2 - 11})">
+        <rect x="-26" y="-9" width="52" height="17" rx="8.5" fill="${isWarn ? '#fef2f2' : '#ffffff'}" stroke="${isWarn ? '#fca5a5' : '#e2e8f0'}"/>
+        <text x="0" y="2.5" text-anchor="middle" font-size="10" font-weight="${isWarn ? '600' : '500'}" fill="${isWarn ? '#b91c1c' : '#64748b'}">${e.waitH}h</text>
+      </g>
+    `;
+  }).join('');
+
+  const nodesSvg = wf.nodes.map(n => {
+    const sel = state.ui.selectedNodeKey === n.key;
+    const dim = state.ui.highlightRoleId && state.ui.highlightRoleId !== n.roleId;
+    return `
+      <g class="wf-node" transform="translate(${n.x}, ${n.y})" opacity="${dim ? 0.35 : 1}" onclick="selectWfNode('${n.key}')">
+        <rect width="${nodeW}" height="${nodeH}" rx="10" fill="#ffffff" stroke="${sel ? '#1d4ed8' : '#d1d5db'}" stroke-width="${sel ? 2 : 1.2}"/>
+        <circle cx="15" cy="19" r="4" fill="${n.color}"/>
+        <text x="25" y="23" font-size="12.5" font-weight="600" fill="#0f172a">${n.name}</text>
+        <text x="15" y="39" font-size="10.5" fill="#64748b">${n.workH}h · ${n.connector}</text>
+      </g>
+    `;
+  }).join('');
+
+  return `<svg width="${w}" height="${h}" viewBox="0 0 ${w} ${h}" style="display:block;">${edgesSvg}${nodesSvg}</svg>`;
+}
+
+function renderWorkflowView() {
+  const wf = state.workflows[state.ui.selectedWfId];
+  const timing = calcWorkflowTiming(wf);
+  const selNode = wf.nodes.find(n => n.key === state.ui.selectedNodeKey) || wf.nodes[0];
+  const linkedQc = selNode.qcId ? state.deliverables.find(d => d.id === selNode.qcId) : null;
+
+  setPageBar(
+    '岗位工作流',
+    `<select class="bz-select" style="width:auto;height:32px;padding:0 10px;font-size:12.5px;" onchange="switchWorkflow(this.value)">
+      ${Object.values(state.workflows).map(w => `<option value="${w.id}" ${w.id === wf.id ? 'selected' : ''}>${w.name}</option>`).join('')}
+    </select>`,
+    `
+      ${isLeaderOrAdmin() ? `<button class="bz-btn-secondary" onclick="diagnoseWorkflowIdle()">✦ 识别空转</button>` : ''}
+      ${isLeaderOrAdmin() && timing.idlePct > 40 ? `<button class="bz-btn-primary" onclick="optimizeWorkflowParallel()">串改并优化</button>` : ''}
+    `
+  );
+
+  document.getElementById('pageContent').innerHTML = `
+    ${isLeaderOrAdmin() ? `
+      <div class="bz-surface" style="padding:10px 14px;display:flex;gap:10px;">
+        <input class="bz-input" id="nlWorkflowInput" placeholder="输入自然语言生成工作流，例如：设备大修立项审批流，AI 预算核验后技术与财务并行复核" />
+        <button class="bz-btn-primary" onclick="generateNlWorkflow()">✦ 生成工作流</button>
+      </div>
+    ` : ''}
+
+    <div class="bz-surface stack-sm">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;">
+        <div class="sec-title">${wf.name}</div>
+        <div style="display:flex;gap:8px;font-size:12px;">
+          <span class="bz-tag">作业 ${timing.workTotal}h</span>
+          <span class="bz-tag ${timing.idlePct > 40 ? 'danger' : 'ok'}">等待 ${timing.waitTotal}h (${timing.idlePct}%)</span>
+          <span class="bz-tag accent">总计 ${timing.total}h</span>
+        </div>
+      </div>
+
+      <div class="wf-canvas-box">${renderWorkflowSVG(wf)}</div>
+
+      ${state.ui.wfDiagnosed && timing.idlePct > 40 ? `
+        <div style="background:var(--danger-bg);border:1px solid var(--danger-border);border-radius:8px;padding:10px 14px;display:flex;justify-content:space-between;align-items:center;font-size:12.5px;color:var(--danger);">
+          <span>作业仅 ${timing.workTotal}h，但「合规审查 → 法务 → 财务」串行等待 ${timing.waitTotal}h（空转 ${timing.idlePct}%）。</span>
+          <button class="bz-btn-primary bz-btn-sm" onclick="optimizeWorkflowParallel()">改为并行终审</button>
+        </div>
+      ` : ''}
+    </div>
+
+    <div class="grid-12">
+      <div class="bz-surface stack-sm">
+        <div class="sec-head" style="margin-bottom:0;">
+          <div class="sec-title">${selNode.name}</div>
+          <div style="display:flex;gap:6px;">
+            <button class="bz-btn-secondary bz-btn-sm" onclick="triggerConnectorPull('${selNode.connector}','${wf.name}','${selNode.name}')">连接器拉取</button>
+            <button class="bz-btn-primary bz-btn-sm" onclick="openUploadDeliverableModal('${wf.name}','${selNode.name}')">上传交付物</button>
+          </div>
+        </div>
+        <div class="grid-3">
+          <div class="bz-card-soft"><div style="font-size:11px;color:var(--bz-text-muted);">负责岗位</div><div style="font-weight:600;margin-top:2px;">${state.rolesCatalog[selNode.roleId]?.name || (selNode.roleId === 'r_ai' ? 'AI 节点' : selNode.name)}</div></div>
+          <div class="bz-card-soft"><div style="font-size:11px;color:var(--bz-text-muted);">标准工时</div><div class="num" style="font-weight:600;margin-top:2px;">${selNode.workH}h</div></div>
+          <div class="bz-card-soft"><div style="font-size:11px;color:var(--bz-text-muted);">交付物</div><div style="font-weight:500;margin-top:2px;">${selNode.deliverable}</div></div>
+        </div>
+      </div>
+
+      <div class="bz-surface stack-sm">
+        <div class="sec-head" style="margin-bottom:0;">
+          <div class="sec-title">节点 AI 质检</div>
+          ${linkedQc ? `<strong class="num" style="font-size:18px;color:${linkedQc.pass ? 'var(--ok)' : 'var(--danger)'};">${linkedQc.score} / 10</strong>` : ''}
+        </div>
+        ${linkedQc ? `
+          <div class="stack-xs">
+            ${linkedQc.dims.map(d => `
+              <div style="display:grid;grid-template-columns:110px 1fr 40px;align-items:center;gap:8px;font-size:12px;">
+                <span>${d.name}</span>
+                <div class="bar-track"><div class="bar-fill ${d.ok ? 'ok' : 'danger'}" style="width:${d.score * 10}%;"></div></div>
+                <strong class="num" style="text-align:right;">${d.score}</strong>
+              </div>
+            `).join('')}
+          </div>
+        ` : `<div style="font-size:12px;color:var(--bz-text-muted);">终审归档节点</div>`}
+      </div>
+    </div>
+  `;
+}
+
+/* =========================================================================
+   6. VIEW 3: J.A.R.V.I.S. HOLOGRAPHIC ORANGE-BLUE 3D GRAPH (/roles)
+   ========================================================================= */
+let graph3DAnim = null;
+let graph3DState = { rotY: 0.45, rotX: 0.34, zoom: 1.0, dragging: false, lastX: 0, lastY: 0, projected: [], tick: 0 };
+
+function renderRolesView() {
+  const isMgr = isLeaderOrAdmin();
+  const visibleRoles = isMgr ? Object.values(state.rolesCatalog) : [state.rolesCatalog.r_compliance];
+  if (!isMgr) state.ui.selectedRoleId = 'r_compliance';
+  const role = state.rolesCatalog[state.ui.selectedRoleId] || visibleRoles[0];
+
+  setPageBar(
+    '岗位关系图',
+    '',
+    `<div class="tabs" style="border:none;">
+      <button class="tab-btn ${state.ui.roleRightTab === 'load' ? 'active' : ''}" onclick="setRoleRightTab('load')">负荷评定</button>
+      <button class="tab-btn ${state.ui.roleRightTab === 'jd' ? 'active' : ''}" onclick="setRoleRightTab('jd')">岗位说明书</button>
+    </div>`
+  );
+
+  document.getElementById('pageContent').innerHTML = `
+    <div class="grid-roles" style="align-items:start;">
+      <!-- Left: Minimal Role Selector -->
+      <div class="bz-surface stack-xs" style="padding:12px;">
+        ${visibleRoles.map(r => `
+          <div class="bz-card clickable ${r.id === role.id ? 'selected' : ''}" style="padding:10px 12px;" onclick="selectRole3D('${r.id}')">
+            <div style="display:flex;justify-content:space-between;align-items:center;">
+              <strong style="font-size:13px;">${r.name}</strong>
+              <span class="bz-tag ${r.workloadIndex > 1.25 ? 'danger' : r.workloadIndex > 0.95 ? 'warn' : 'ok'}">${r.workloadLevel}</span>
+            </div>
+            <div style="font-size:11.5px;color:var(--bz-text-muted);margin-top:4px;">负荷 ${r.workloadIndex} · ${r.concurrentFlows} 条流程</div>
+          </div>
+        `).join('')}
+      </div>
+
+      <!-- Center: J.A.R.V.I.S. Holographic Orange-Blue Luminous 3D Stage -->
+      <div class="jarvis-stage">
+        <canvas id="roleGraph3D"></canvas>
+        <div class="jarvis-hud-top">
+          <div class="jarvis-title-block">
+            <div class="jarvis-kicker">HOLOGRAPHIC ROLE GRAPH // 3D TOPOLOGY</div>
+            <div class="jarvis-name">${role.name}</div>
+          </div>
+          <div class="jarvis-coord">
+            LOAD INDEX: <span style="color:#ff9f1c;font-weight:600;">${role.workloadIndex}</span><br/>
+            FLOWS: <span style="color:#38bdf8;">${role.concurrentFlows}</span> · TASKS: <span style="color:#38bdf8;">${role.monthlyTasks}</span>
+          </div>
+        </div>
+        <div class="jarvis-hud-bottom">
+          <div class="jarvis-legend">
+            <span><b style="color:#ff9f1c;text-shadow:0 0 8px #ff9f1c;">●</b> 核心岗位与高负荷链路</span>
+            <span><b style="color:#38bdf8;text-shadow:0 0 8px #38bdf8;">●</b> 关联工作流 · 协同节点 · 外部系统</span>
+          </div>
+          <button class="jarvis-btn" onclick="reset3DCamera()">重置视角</button>
+        </div>
+      </div>
+
+      <!-- Right: Concise Workload Rating or JD -->
+      <div class="bz-surface stack-sm">
+        ${state.ui.roleRightTab === 'load' ? `
+          <div style="display:flex;justify-content:space-between;align-items:center;">
+            <div class="sec-title">AI 负荷评定</div>
+            <span class="bz-tag ${role.workloadIndex > 1.25 ? 'danger' : role.workloadIndex > 0.95 ? 'warn' : 'ok'}">${role.workloadLevel}</span>
+          </div>
+          <div class="bz-card-soft" style="text-align:center;">
+            <div class="num" style="font-size:30px;font-weight:700;color:${role.workloadIndex > 1.25 ? 'var(--danger)' : role.workloadIndex > 0.95 ? 'var(--warn)' : 'var(--ok)'};">${role.workloadIndex}</div>
+            <div style="font-size:11.5px;color:var(--bz-text-muted);margin:2px 0 8px;">月工时 ${role.actualHours}h / 标准 ${role.stdHours}h</div>
+            <div class="bar-track"><div class="bar-fill ${role.workloadIndex > 1.25 ? 'danger' : role.workloadIndex > 0.95 ? 'warn' : 'ok'}" style="width:${Math.min(100, role.workloadIndex * 65)}%;"></div></div>
+          </div>
+          <div class="bz-card-soft" style="font-size:12.5px;color:var(--bz-text-secondary);">${role.loadAdvice}</div>
+          ${state.ui.selected3DNode ? `
+            <div class="bz-card-soft" style="border-color:var(--bz-accent-border);background:var(--bz-accent-soft);">
+              <div style="font-size:11px;color:var(--bz-accent);">${state.ui.selected3DNode.kind}</div>
+              <div style="font-weight:600;">${state.ui.selected3DNode.label}</div>
+            </div>
+          ` : ''}
+          ${role.workloadIndex > 1.25 && isMgr ? `<button class="bz-btn-primary" onclick="rebalanceRoleWorkload('${role.id}')">应用 AI 减负优化</button>` : ''}
+        ` : `
+          <div class="sec-title">${role.name} · 职责与能力</div>
+          <div class="stack-xs">
+            ${role.jd.map(j => `<div class="bz-card-soft" style="font-size:12px;">• ${j}</div>`).join('')}
+          </div>
+          <div class="stack-xs" style="margin-top:4px;">
+            ${SKILL_DIMS.map(d => `
+              <div style="display:grid;grid-template-columns:82px 1fr 30px;align-items:center;gap:8px;font-size:12px;">
+                <span>${d.label}</span>
+                <div class="bar-track"><div class="bar-fill" style="width:${role.capabilityTarget[d.key]}%;"></div></div>
+                <strong class="num" style="text-align:right;">${role.capabilityTarget[d.key]}</strong>
+              </div>
+            `).join('')}
+          </div>
+        `}
+      </div>
+    </div>
+  `;
+
+  requestAnimationFrame(() => initJarvis3D(role));
+}
+
+function initJarvis3D(role) {
+  if (graph3DAnim) cancelAnimationFrame(graph3DAnim);
+  const canvas = document.getElementById('roleGraph3D');
+  if (!canvas) return;
+  const ctx = canvas.getContext('2d');
+  const dpr = window.devicePixelRatio || 1;
+  const rect = canvas.getBoundingClientRect();
+  const W = rect.width || 720, H = rect.height || 500;
+  canvas.width = W * dpr;
+  canvas.height = H * dpr;
+  ctx.scale(dpr, dpr);
+
+  // J.A.R.V.I.S. Strict Orange + Luminous Cyan-Blue Palette
+  const BLUE_CORE = '#38bdf8';
+  const BLUE_BRIGHT = '#7dd3fc';
+  const ORANGE_CORE = '#ff9f1c';
+  const ORANGE_BRIGHT = '#ffd166';
+
+  const nodes = [];
+  const edges = [];
+
+  // Center Role Core (Luminous Orange Beacon)
+  nodes.push({ id: 'center', label: role.name, kind: '中心岗位', x: 0, y: 0, z: 0, r: 16, tone: 'orange', ring: true });
+
+  const wfStart = nodes.length;
+  // Ring 1: Workflows (Main Energy Paths - Orange if overloaded/primary, Cyan-Blue otherwise)
+  role.relations3D.workflows.forEach((lbl, i) => {
+    const a = (i / role.relations3D.workflows.length) * Math.PI * 2 + 0.3;
+    const rad = 122;
+    const isHot = i < 2 || role.workloadIndex > 1.2;
+    const idx = nodes.length;
+    nodes.push({ id: 'wf_' + i, label: lbl, kind: '关联工作流', x: rad * Math.cos(a), y: Math.sin(i * 1.9) * 32 - 8, z: rad * Math.sin(a), r: 9.5, tone: isHot ? 'orange' : 'blue' });
+    edges.push({ a: 0, b: idx, tone: isHot ? 'orange' : 'blue', pulseSpeed: isHot ? 0.014 : 0.008, offset: i * 0.27 });
+  });
+
+  // Ring 2: Deliverables & Tasks (Holographic Wireframe Blue)
+  role.relations3D.tasks.forEach((lbl, i) => {
+    const a = (i / role.relations3D.tasks.length) * Math.PI * 2 + 0.9;
+    const rad = 195;
+    const idx = nodes.length;
+    nodes.push({ id: 'tk_' + i, label: lbl, kind: '节点交付物', x: rad * Math.cos(a), y: -52 + (i % 2) * 28, z: rad * Math.sin(a), r: 6.5, tone: 'blue' });
+    edges.push({ a: wfStart + (i % role.relations3D.workflows.length), b: idx, tone: 'blue', pulseSpeed: 0.007, offset: i * 0.31 });
+  });
+
+  // Ring 3: Peer Roles (Luminous Blue + Primary Synergy Orange)
+  role.relations3D.peers.forEach((lbl, i) => {
+    const a = (i / role.relations3D.peers.length) * Math.PI * 2 + 1.4;
+    const rad = 175;
+    const idx = nodes.length;
+    const isHot = i === 0;
+    nodes.push({ id: 'pr_' + i, label: lbl, kind: '协同岗位', x: rad * Math.cos(a), y: 56 + (i % 2) * 18, z: rad * Math.sin(a), r: 7.5, tone: isHot ? 'orange' : 'blue' });
+    edges.push({ a: 0, b: idx, tone: isHot ? 'orange' : 'blue', pulseSpeed: 0.01, offset: i * 0.4 });
+  });
+
+  // Ring 4: External Systems (Holographic Cyan-Blue Outer Nodes)
+  role.relations3D.systems.forEach((lbl, i) => {
+    const a = (i / role.relations3D.systems.length) * Math.PI * 2 + 2.1;
+    const rad = 228;
+    const idx = nodes.length;
+    nodes.push({ id: 'sy_' + i, label: lbl, kind: '接入系统', x: rad * Math.cos(a), y: 12 - (i % 2) * 38, z: rad * Math.sin(a), r: 6.8, tone: 'blue' });
+    edges.push({ a: wfStart + (i % role.relations3D.workflows.length), b: idx, tone: 'blue', pulseSpeed: 0.009, offset: i * 0.5 });
+  });
+
+  // Mouse Drag / Zoom / Click
+  canvas.onmousedown = e => { graph3DState.dragging = true; graph3DState.lastX = e.clientX; graph3DState.lastY = e.clientY; };
+  window.onmouseup = () => { graph3DState.dragging = false; };
+  canvas.onmousemove = e => {
+    if (!graph3DState.dragging) return;
+    graph3DState.rotY += (e.clientX - graph3DState.lastX) * 0.0075;
+    graph3DState.rotX = Math.max(-0.9, Math.min(1.1, graph3DState.rotX + (e.clientY - graph3DState.lastY) * 0.0075));
+    graph3DState.lastX = e.clientX;
+    graph3DState.lastY = e.clientY;
+  };
+  canvas.onwheel = e => {
+    e.preventDefault();
+    graph3DState.zoom = Math.max(0.65, Math.min(1.65, graph3DState.zoom - e.deltaY * 0.001));
+  };
+  canvas.onclick = e => {
+    const cr = canvas.getBoundingClientRect();
+    const mx = e.clientX - cr.left, my = e.clientY - cr.top;
+    for (let i = graph3DState.projected.length - 1; i >= 0; i--) {
+      const p = graph3DState.projected[i];
+      if (Math.hypot(mx - p.sx, my - p.sy) <= p.sr + 8) {
+        state.ui.selected3DNode = { label: p.node.label, kind: p.node.kind };
+        renderRolesView();
+        return;
+      }
+    }
+  };
+
+  function project(x, y, z, cosY, sinY, cosX, sinX, fov) {
+    const x1 = x * cosY - z * sinY;
+    const z1 = x * sinY + z * cosY;
+    const y2 = y * cosX - z1 * sinX;
+    const z2 = y * sinX + z1 * cosX;
+    const scale = fov / (fov + z2 + 300);
+    return { sx: W / 2 + x1 * scale, sy: H / 2 + y2 * scale, z: z2, scale };
+  }
+
+  function draw() {
+    if (!document.getElementById('roleGraph3D')) return;
+    graph3DState.tick += 1;
+    if (!graph3DState.dragging) graph3DState.rotY += 0.003;
+
+    ctx.clearRect(0, 0, W, H);
+    const cosY = Math.cos(graph3DState.rotY), sinY = Math.sin(graph3DState.rotY);
+    const cosX = Math.cos(graph3DState.rotX), sinX = Math.sin(graph3DState.rotX);
+    const fov = 500 * graph3DState.zoom;
+
+    // 1. Holographic Blueprint Floor Grid (Vizor/Jarvis aesthetic)
+    ctx.save();
+    ctx.lineWidth = 0.7;
+    const gridY = 108, span = 270, step = 45;
+    for (let g = -span; g <= span; g += step) {
+      const p1 = project(g, gridY, -span, cosY, sinY, cosX, sinX, fov);
+      const p2 = project(g, gridY, span,  cosY, sinY, cosX, sinX, fov);
+      ctx.beginPath(); ctx.moveTo(p1.sx, p1.sy); ctx.lineTo(p2.sx, p2.sy);
+      ctx.strokeStyle = 'rgba(56, 189, 248, 0.14)'; ctx.stroke();
+
+      const q1 = project(-span, gridY, g, cosY, sinY, cosX, sinX, fov);
+      const q2 = project(span,  gridY, g, cosY, sinY, cosX, sinX, fov);
+      ctx.beginPath(); ctx.moveTo(q1.sx, q1.sy); ctx.lineTo(q2.sx, q2.sy);
+      ctx.strokeStyle = 'rgba(56, 189, 248, 0.14)'; ctx.stroke();
+    }
+
+    // 2. Holographic Concentric Orbital Rings (Blue + Orange Inner Ring)
+    [122, 200].forEach((rad, ri) => {
+      ctx.beginPath();
+      for (let s = 0; s <= 64; s++) {
+        const ang = (s / 64) * Math.PI * 2;
+        const pt = project(rad * Math.cos(ang), 0, rad * Math.sin(ang), cosY, sinY, cosX, sinX, fov);
+        if (s === 0) ctx.moveTo(pt.sx, pt.sy); else ctx.lineTo(pt.sx, pt.sy);
+      }
+      ctx.strokeStyle = ri === 0 ? 'rgba(255, 159, 28, 0.34)' : 'rgba(56, 189, 248, 0.22)';
+      ctx.shadowColor = ri === 0 ? ORANGE_CORE : BLUE_CORE;
+      ctx.shadowBlur = ri === 0 ? 10 : 8;
+      ctx.lineWidth = ri === 0 ? 1.2 : 0.9;
+      ctx.stroke();
+    });
+    ctx.restore();
+
+    // 3. Project All Nodes
+    const proj = nodes.map((n, idx) => {
+      const pt = project(n.x, n.y, n.z, cosY, sinY, cosX, sinX, fov);
+      return { idx, node: n, sx: pt.sx, sy: pt.sy, sr: Math.max(4, n.r * pt.scale), z: pt.z, scale: pt.scale };
+    });
+
+    // 4. Luminous Glowing Edges + Animated Data Pulse Particles
+    edges.forEach(e => {
+      const pa = proj[e.a], pb = proj[e.b];
+      const isOrange = e.tone === 'orange';
+      ctx.save();
+      ctx.beginPath();
+      ctx.moveTo(pa.sx, pa.sy);
+      ctx.lineTo(pb.sx, pb.sy);
+      ctx.strokeStyle = isOrange ? 'rgba(255, 165, 38, 0.78)' : 'rgba(56, 189, 248, 0.56)';
+      ctx.shadowColor = isOrange ? ORANGE_CORE : BLUE_CORE;
+      ctx.shadowBlur = isOrange ? 14 : 10;
+      ctx.lineWidth = isOrange ? 1.9 : 1.15;
+      ctx.stroke();
+
+      // Travelling luminous energy packet along edge
+      const t = (graph3DState.tick * e.pulseSpeed + e.offset) % 1;
+      const px = pa.sx + (pb.sx - pa.sx) * t;
+      const py = pa.sy + (pb.sy - pa.sy) * t;
+      ctx.beginPath();
+      ctx.arc(px, py, isOrange ? 2.8 : 2.1, 0, Math.PI * 2);
+      ctx.fillStyle = isOrange ? ORANGE_BRIGHT : BLUE_BRIGHT;
+      ctx.shadowColor = isOrange ? ORANGE_CORE : BLUE_CORE;
+      ctx.shadowBlur = 12;
+      ctx.fill();
+      ctx.restore();
+    });
+
+    // 5. Depth-Sorted Luminous Holographic Nodes
+    const sorted = [...proj].sort((a, b) => b.z - a.z);
+    graph3DState.projected = sorted;
+
+    sorted.forEach(p => {
+      const isOrange = p.node.tone === 'orange' || (state.ui.selected3DNode && state.ui.selected3DNode.label === p.node.label);
+      const col = isOrange ? ORANGE_CORE : BLUE_CORE;
+      const bright = isOrange ? ORANGE_BRIGHT : BLUE_BRIGHT;
+
+      ctx.save();
+      // Outer holographic wireframe ring
+      ctx.beginPath();
+      ctx.arc(p.sx, p.sy, p.sr + (p.node.ring ? 9 : 4.5), 0, Math.PI * 2);
+      ctx.strokeStyle = isOrange ? 'rgba(255, 159, 28, 0.65)' : 'rgba(56, 189, 248, 0.52)';
+      ctx.shadowColor = col;
+      ctx.shadowBlur = isOrange ? 18 : 12;
+      ctx.lineWidth = p.node.ring ? 1.6 : 1;
+      ctx.stroke();
+
+      // Glowing core orb
+      const grad = ctx.createRadialGradient(p.sx, p.sy, 0.5, p.sx, p.sy, p.sr);
+      grad.addColorStop(0, '#ffffff');
+      grad.addColorStop(0.45, bright);
+      grad.addColorStop(1, isOrange ? 'rgba(255, 123, 0, 0.25)' : 'rgba(14, 165, 233, 0.25)');
+      ctx.beginPath();
+      ctx.arc(p.sx, p.sy, p.sr, 0, Math.PI * 2);
+      ctx.fillStyle = grad;
+      ctx.fill();
+
+      // Crisp label
+      ctx.shadowBlur = 6;
+      ctx.shadowColor = '#020617';
+      ctx.font = `${p.node.ring ? '600 12.5px' : '500 11px'} -apple-system, "PingFang SC", sans-serif`;
+      ctx.fillStyle = isOrange ? '#ffedd5' : '#e0f2fe';
+      ctx.textAlign = 'center';
+      ctx.fillText(p.node.label, p.sx, p.sy + p.sr + (p.node.ring ? 22 : 16));
+      ctx.restore();
+    });
+
+    graph3DAnim = requestAnimationFrame(draw);
+  }
+  draw();
+}
+
+/* =========================================================================
+   7. VIEW 4: DELIVERABLES & AI QC (/deliverables)
+   ========================================================================= */
+function renderDeliverablesView() {
+  const isMgr = isLeaderOrAdmin();
+  const list = isMgr ? state.deliverables : state.deliverables.filter(d => d.empCode === getCurrentUser().userCode);
+  const sel = list.find(d => d.id === state.ui.selectedDelivId) || list[0];
+
+  setPageBar(
+    '交付物质检',
+    `<div class="tabs" style="border:none;">
+      <button class="tab-btn ${state.ui.delivTab === 'list' ? 'active' : ''}" onclick="setDelivTab('list')">质检记录</button>
+      ${isMgr ? `<button class="tab-btn ${state.ui.delivTab === 'rules' ? 'active' : ''}" onclick="setDelivTab('rules')">质检规则</button>` : ''}
+    </div>`,
+    `<button class="bz-btn-secondary" onclick="triggerConnectorPull('OA_CONTRACT','采购合同合规评审流程','合规专员审查')">连接器拉取</button>
+     <button class="bz-btn-primary" onclick="openUploadDeliverableModal('采购合同合规评审流程','合规专员审查')">上传交付物</button>`
+  );
+
+  if (state.ui.delivTab === 'rules' && isMgr) {
+    document.getElementById('pageContent').innerHTML = `
+      <div class="grid-3">
+        ${state.qcRules.map(qr => `
+          <div class="bz-surface stack-sm">
+            <div style="display:flex;justify-content:space-between;align-items:center;">
+              <strong>${qr.name}</strong><span class="bz-tag ok">≥ ${qr.passScore}</span>
+            </div>
+            <div class="stack-xs">
+              ${qr.dims.map(d => `<div class="bz-card-soft" style="display:flex;justify-content:space-between;padding:8px 12px;"><span>${d.name}</span><strong class="num">${d.w}%</strong></div>`).join('')}
+            </div>
+          </div>
+        `).join('')}
+      </div>
+    `;
+    return;
+  }
+
+  document.getElementById('pageContent').innerHTML = `
+    <div class="grid-12" style="align-items:start;">
+      <div class="bz-surface stack-xs">
+        ${list.map(d => `
+          <div class="bz-card clickable ${sel && sel.id === d.id ? 'selected' : ''}" onclick="selectDeliverable('${d.id}')">
+            <div style="display:flex;justify-content:space-between;align-items:center;">
+              <strong>${d.title}</strong>
+              <span class="bz-tag ${d.pass ? 'ok' : 'danger'} num">${d.score} / 10</span>
+            </div>
+            <div style="display:flex;justify-content:space-between;font-size:11.5px;color:var(--bz-text-muted);margin-top:5px;">
+              <span>${d.empName} · ${d.nodeName}</span>
+              <span>${d.sourceLabel}</span>
+            </div>
+          </div>
+        `).join('')}
+      </div>
+
+      ${sel ? `
+        <div class="bz-surface stack-md">
+          <div class="qc-banner ${sel.pass ? '' : 'danger'}">
+            <div style="font-size:12.5px;color:var(--bz-text-secondary);flex:1;">${sel.summary}</div>
+            <div class="num" style="font-size:26px;font-weight:700;color:${sel.pass ? 'var(--ok)' : 'var(--danger)'};white-space:nowrap;">${sel.score} <span style="font-size:12px;">/ 10</span></div>
+          </div>
+          <div class="stack-xs">
+            ${sel.dims.map(dim => `
+              <div class="bz-card-soft" style="display:grid;grid-template-columns:120px 1fr 50px;align-items:center;gap:10px;">
+                <span>${dim.name}</span>
+                <div class="bar-track"><div class="bar-fill ${dim.ok ? 'ok' : 'danger'}" style="width:${dim.score * 10}%;"></div></div>
+                <strong class="num" style="text-align:right;color:${dim.ok ? 'var(--ok)' : 'var(--danger)'};">${dim.score}</strong>
+              </div>
+            `).join('')}
+          </div>
+          ${sel.issues.length ? `<div class="bz-card-soft" style="background:var(--warn-bg);border-color:var(--warn-border);color:var(--warn);font-size:12px;">${sel.issues.join('；')}</div>` : ''}
+        </div>
+      ` : ''}
+    </div>
+  `;
+}
+
+/* =========================================================================
+   8. VIEW 5: OKR REVIEW (/okr)
+   ========================================================================= */
+function renderOkrView() {
+  const isMgr = isLeaderOrAdmin();
+  const empList = isMgr ? Object.values(state.employees) : [state.employees.u_emp];
+  if (!isMgr) state.ui.selectedOkrEmp = 'u_emp';
+  const emp = state.employees[state.ui.selectedOkrEmp] || empList[0];
+  const qcAvg = calcEmpQcAvg(emp.empCode);
+  const dwell = calcEmpDwellSummary(emp);
+  const empDelivs = state.deliverables.filter(d => d.empCode === emp.empCode);
+
+  setPageBar('OKR 评定', '', isMgr ? `<button class="bz-btn-primary" onclick="submitOkrReview('${emp.empCode}')">提交评定</button>` : '');
+
+  document.getElementById('pageContent').innerHTML = `
+    <div class="${isMgr ? 'grid-okr' : 'grid-12'}" style="align-items:start;">
+      ${isMgr ? `
+        <div class="bz-surface stack-xs" style="padding:12px;">
+          ${empList.map(e => `
+            <div class="bz-card clickable ${e.empCode === emp.empCode ? 'selected' : ''}" style="padding:10px 12px;" onclick="selectOkrEmp('${e.empCode}')">
+              <div style="display:flex;justify-content:space-between;"><strong>${e.name}</strong><span class="bz-tag accent">${e.review.grade}</span></div>
+              <div style="font-size:11.5px;color:var(--bz-text-muted);margin-top:3px;">${state.rolesCatalog[e.roleId].name}</div>
+            </div>
+          `).join('')}
+        </div>
+      ` : ''}
+
+      <div class="bz-surface stack-sm">
+        <div class="tabs">
+          <button class="tab-btn ${state.ui.okrLeftTab === 'okr' ? 'active' : ''}" onclick="setOkrTab('okr')">OKR 复盘</button>
+          <button class="tab-btn ${state.ui.okrLeftTab === 'qc' ? 'active' : ''}" onclick="setOkrTab('qc')">交付物质检 (${qcAvg})</button>
+          <button class="tab-btn ${state.ui.okrLeftTab === 'dwell' ? 'active' : ''}" onclick="setOkrTab('dwell')">滞留时间 (${dwell.adjAvg}天)</button>
+        </div>
+
+        ${state.ui.okrLeftTab === 'okr' ? `
+          <div class="stack-sm">
+            ${emp.okrs.map(ok => `
+              <div class="stack-xs">
+                <div style="font-weight:600;color:var(--bz-accent);">${ok.o}</div>
+                ${ok.krs.map(kr => `
+                  <div class="bz-card-soft">
+                    <div style="display:flex;justify-content:space-between;margin-bottom:5px;">
+                      <strong style="font-size:12.5px;">${kr.code} · ${kr.text}</strong>
+                      <strong class="num" style="color:var(--ok);">${kr.pct}%</strong>
+                    </div>
+                    <div class="bar-track" style="margin-bottom:5px;"><div class="bar-fill ok" style="width:${kr.pct}%;"></div></div>
+                    <div style="font-size:12px;color:var(--bz-text-muted);">${kr.note}</div>
+                  </div>
+                `).join('')}
+              </div>
+            `).join('')}
+          </div>
+        ` : state.ui.okrLeftTab === 'qc' ? `
+          <div class="stack-xs">
+            ${empDelivs.map(d => `
+              <div class="bz-card-soft" style="display:flex;justify-content:space-between;align-items:center;">
+                <span>${d.title}</span><span class="bz-tag ${d.pass ? 'ok' : 'danger'} num">${d.score} / 10</span>
+              </div>
+            `).join('')}
+          </div>
+        ` : `
+          <div class="stack-sm">
+            <div class="grid-3">
+              <div class="bz-card-soft"><div style="font-size:11px;color:var(--bz-text-muted);">原始滞留</div><div class="num" style="font-size:18px;font-weight:700;">${dwell.rawAvg} 天</div></div>
+              <div class="bz-card-soft"><div style="font-size:11px;color:var(--bz-text-muted);">平均并发</div><div class="num" style="font-size:18px;font-weight:700;color:var(--warn);">${dwell.concAvg} 项</div></div>
+              <div class="bz-card-soft" style="background:var(--ok-bg);border-color:var(--ok-border);"><div style="font-size:11px;color:var(--ok);">并发修正滞留</div><div class="num" style="font-size:18px;font-weight:700;color:var(--ok);">${dwell.adjAvg} 天</div></div>
+            </div>
+            <table class="bz-table">
+              <thead><tr><th>工作流</th><th>原始</th><th>并发</th><th>修正后</th></tr></thead>
+              <tbody>
+                ${emp.dwellItems.map(it => `<tr><td>${it.wf}</td><td class="num">${it.rawDays}天</td><td class="num">${it.concurrency}项</td><td class="num"><strong style="color:var(--ok);">${calcAdjDwell(it.rawDays, it.concurrency)}天</strong></td></tr>`).join('')}
+              </tbody>
+            </table>
+          </div>
+        `}
+      </div>
+
+      <div class="bz-surface stack-md">
+        <div class="sec-title">上级评估</div>
+        <div class="grade-row">
+          ${['D','C','B','A','S'].map(g => `<button class="grade-btn ${emp.review.grade === g ? 'active' : ''}" ${!isMgr ? 'disabled' : ''} onclick="setOkrGrade('${emp.empCode}','${g}')">${g}</button>`).join('')}
+        </div>
+        <select class="bz-select" ${!isMgr ? 'disabled' : ''} onchange="setOkrVerdict('${emp.empCode}', this.value)">
+          ${['超越岗位要求','达到岗位要求','基本胜任需提升','暂未达标'].map(v => `<option value="${v}" ${emp.review.verdict === v ? 'selected' : ''}>${v}</option>`).join('')}
+        </select>
+        <div class="bias-scale">
+          <div class="bias-seg strict">严格</div>
+          <div class="bias-seg normal">适中 (+${emp.review.bias})</div>
+          <div class="bias-seg loose">宽松</div>
+        </div>
+        <textarea class="bz-textarea" id="okrCommentInput" ${!isMgr ? 'readonly' : ''}>${emp.review.comment}</textarea>
+      </div>
+    </div>
+  `;
+}
+
+/* =========================================================================
+   9. VIEW 6: GROWTH (MBTI + RADAR + TRAINING) (/growth)
+   ========================================================================= */
+function renderRadarSVG(target, current) {
+  const size = 275, cx = size / 2, cy = size / 2, rMax = size * 0.34, n = SKILL_DIMS.length;
+  const polar = (i, v) => { const a = (Math.PI * 2 * i) / n - Math.PI / 2, r = (Math.min(100, Math.max(0, v)) / 100) * rMax; return [cx + r * Math.cos(a), cy + r * Math.sin(a)]; };
+  const poly = obj => SKILL_DIMS.map((d, i) => polar(i, obj[d.key] || 0).map(v => v.toFixed(1)).join(',')).join(' ');
+  const rings = [25,50,75,100].map(l => `<polygon points="${SKILL_DIMS.map((_,i)=>polar(i,l).map(v=>v.toFixed(1)).join(',')).join(' ')}" fill="none" stroke="#e2e8f0"/>`).join('');
+  const axes = SKILL_DIMS.map((d, i) => {
+    const [x, y] = polar(i, 100), [lx, ly] = polar(i, 123);
+    const gap = (target[d.key] || 0) - (current[d.key] || 0);
+    return `<line x1="${cx}" y1="${cy}" x2="${x.toFixed(1)}" y2="${y.toFixed(1)}" stroke="#e2e8f0"/>
+      <text x="${lx.toFixed(1)}" y="${(ly - 1).toFixed(1)}" text-anchor="middle" font-size="11.5" font-weight="500" fill="${gap >= 10 ? '#b91c1c' : '#0f172a'}">${d.label}</text>
+      <text x="${lx.toFixed(1)}" y="${(ly + 12).toFixed(1)}" text-anchor="middle" font-size="10.5" fill="#64748b">${current[d.key]}/${target[d.key]}</text>`;
+  }).join('');
+  return `<svg width="${size}" height="${size}" viewBox="0 0 ${size} ${size}" style="display:block;margin:0 auto;overflow:visible;">${rings}${axes}
+    <polygon points="${poly(target)}" fill="none" stroke="#0f172a" stroke-width="1.5" stroke-dasharray="4 3"/>
+    <polygon points="${poly(current)}" fill="rgba(29,78,216,0.18)" stroke="#1d4ed8" stroke-width="2"/></svg>`;
+}
+
+function renderGrowthView() {
+  const isMgr = isLeaderOrAdmin();
+  if (!isMgr) state.ui.selectedGrowthEmp = 'u_emp';
+  const emp = state.employees[state.ui.selectedGrowthEmp] || state.employees.u_emp;
+  const role = state.rolesCatalog[emp.roleId];
+  const gInfo = MBTI_MAP[getMbtiGroup(emp.mbti)];
+  const pending = emp.trainings.filter(t => t.status !== 'COMPLETED');
+  const completed = emp.trainings.filter(t => t.status === 'COMPLETED');
+
+  setPageBar(
+    '能力与培养',
+    isMgr ? `<select class="bz-select" style="width:auto;height:32px;padding:0 10px;font-size:12.5px;" onchange="selectGrowthEmp(this.value)">
+      ${Object.values(state.employees).map(e => `<option value="${e.empCode}" ${e.empCode === emp.empCode ? 'selected' : ''}>${e.name}</option>`).join('')}
+    </select>` : '',
+    `<button class="bz-btn-secondary" onclick="openMbtiTestModal('${emp.empCode}')">MBTI 测评</button>`
+  );
+
+  document.getElementById('pageContent').innerHTML = `
+    <div class="grid-12" style="align-items:start;">
+      <div class="bz-surface">
+        <div class="sec-head">
+          <div class="sec-title">能力雷达</div>
+          <span class="bz-tag accent">匹配 ${calcMatchRate(emp.radarScores, role.capabilityTarget)}%</span>
+        </div>
+        ${renderRadarSVG(role.capabilityTarget, emp.radarScores)}
+      </div>
+
+      <div class="bz-surface stack-sm">
+        <div style="display:flex;justify-content:space-between;align-items:center;">
+          <div class="sec-title">MBTI 性格画像</div>
+          <span class="bz-tag">${gInfo.name}</span>
+        </div>
+        <div style="display:flex;align-items:baseline;gap:8px;">
+          <span style="font-size:24px;font-weight:700;color:var(--bz-accent);">${emp.mbti}</span>
+          <span style="font-weight:600;">${MBTI_TITLES[emp.mbti]}</span>
+        </div>
+        <div class="grid-2" style="gap:8px;">
+          ${[['I/E', emp.mbti[0], emp.mbtiScores.I], ['N/S', emp.mbti[1], emp.mbtiScores.N], ['T/F', emp.mbti[2], emp.mbtiScores.T], ['J/P', emp.mbti[3], emp.mbtiScores.J]].map(([l,c,v]) => `
+            <div class="bz-card-soft" style="padding:8px 10px;">
+              <div style="display:flex;justify-content:space-between;font-size:11.5px;margin-bottom:4px;"><span>${l}</span><strong class="num">${c} ${v}%</strong></div>
+              <div class="bar-track" style="height:5px;"><div class="bar-fill" style="width:${v}%;"></div></div>
+            </div>
+          `).join('')}
+        </div>
+        <div class="bz-card-soft" style="font-size:12.5px;">培养方式：${gInfo.style}</div>
+      </div>
+    </div>
+
+    <div class="bz-surface stack-sm">
+      <div class="sec-head" style="margin-bottom:0;">
+        <div class="sec-title">培养建议与培训记录</div>
+      </div>
+      ${pending.length ? `
+        <div class="grid-2">
+          ${pending.map(t => `
+            <div class="bz-card-soft" style="display:flex;justify-content:space-between;align-items:center;gap:12px;">
+              <div>
+                <div style="font-weight:600;">${t.title}</div>
+                <div style="font-size:11.5px;color:var(--bz-text-muted);margin-top:3px;">${t.reason} · ${t.hours}h</div>
+              </div>
+              <button class="bz-btn-primary bz-btn-sm" onclick="completeEmpTraining('${emp.empCode}','${t.id}')">完成验收</button>
+            </div>
+          `).join('')}
+        </div>
+      ` : ''}
+      <table class="bz-table">
+        <thead><tr><th>课程名称</th><th>学时</th><th>能力增益</th><th>结业日期</th></tr></thead>
+        <tbody>
+          ${completed.map(t => `
+            <tr>
+              <td><strong>${t.title}</strong></td>
+              <td class="num">${t.hours}h</td>
+              <td>${Object.entries(t.deltas).map(([k,v]) => `<span class="bz-tag ok" style="margin-right:4px;">${SKILL_DIMS.find(d=>d.key===k).label} +${v}</span>`).join('')}</td>
+              <td class="num">${t.completedAt}</td>
+            </tr>
+          `).join('')}
+        </tbody>
+      </table>
+    </div>
+  `;
+}
+
+/* =========================================================================
+   10. VIEW 7: BAIZE ONTOLOGY BUSINESS CONNECTORS (/connector)
+   ========================================================================= */
+function renderConnectorView() {
+  setPageBar(
+    '业务连接器',
+    `<div class="tabs" style="border:none;">
+      <button class="tab-btn ${state.ui.connTab === 'external' ? 'active' : ''}" onclick="setConnTab('external')">外部系统对接</button>
+      <button class="tab-btn ${state.ui.connTab === 'hosted' ? 'active' : ''}" onclick="setConnTab('hosted')">轻托管模型</button>
+    </div>`,
+    `<button class="bz-btn-primary" onclick="openAddConnectorModal()">+ 新增连接器</button>`
+  );
+
+  if (state.ui.connTab === 'hosted') {
+    document.getElementById('pageContent').innerHTML = `
+      <div class="grid-2">
+        ${state.hostedModels.map(h => `
+          <div class="bz-surface stack-sm">
+            <div style="display:flex;justify-content:space-between;align-items:center;">
+              <strong>${h.name}</strong><span class="bz-tag accent">${h.domain}</span>
+            </div>
+            <div style="display:flex;flex-wrap:wrap;gap:6px;">
+              ${h.fields.map(f => `<span class="bz-tag">${f}</span>`).join('')}
+            </div>
+            <div style="display:flex;justify-content:space-between;align-items:center;font-size:12px;color:var(--bz-text-muted);">
+              <span>托管记录 <strong class="num">${h.count}</strong> 条</span>
+              <button class="bz-btn-secondary bz-btn-sm" onclick="showToast('已导出 ${h.name} 标准 Excel 模板','ok')">导出采集模板</button>
+            </div>
+          </div>
+        `).join('')}
+      </div>
+    `;
+    return;
+  }
+
+  document.getElementById('pageContent').innerHTML = `
+    <div class="grid-2">
+      ${state.connectors.map(c => `
+        <div class="bz-surface stack-sm">
+          <div style="display:flex;justify-content:space-between;align-items:center;">
+            <div style="display:flex;align-items:center;gap:8px;">
+              <strong>${c.name}</strong>
+              <span class="bz-tag accent">${c.protocol}</span>
+              <span class="bz-tag">${c.accessMode}</span>
+            </div>
+            <span class="bz-tag ok">${c.status}</span>
+          </div>
+          <div style="font-size:11.5px;color:var(--bz-text-muted);font-family:monospace;">${c.baseUrl}${c.queryEndpoint}</div>
+          <div class="bz-card-soft stack-xs" style="font-size:12px;gap:5px;">
+            <div>绑定对象：<strong>${c.boundObject}</strong> · ${c.boundNode}</div>
+            <div style="display:flex;flex-wrap:wrap;gap:5px;">${c.mappings.map(m => `<span class="bz-tag" style="font-family:monospace;font-size:11px;">${m}</span>`).join('')}</div>
+            <div style="color:var(--bz-text-muted);">脱敏字段：${c.masked.join(', ')}</div>
+          </div>
+          <div style="display:flex;justify-content:space-between;align-items:center;font-size:12px;color:var(--bz-text-muted);">
+            <span>已同步 <strong class="num">${c.syncedCount}</strong> 份</span>
+            <div style="display:flex;gap:6px;">
+              <button class="bz-btn-secondary bz-btn-sm" onclick="showToast('${c.code} 连通正常（34ms）','ok')">测试连通</button>
+              <button class="bz-btn-primary bz-btn-sm" onclick="triggerConnectorPull('${c.code}','采购合同合规评审流程','合规专员审查')">立即拉取</button>
+            </div>
+          </div>
+        </div>
+      `).join('')}
+    </div>
+  `;
+}
+
+/* =========================================================================
+   11. VIEW 8: BAIZE IAM (ORG TREE + USERS + ROLES + MODELS) (/iam)
+   ========================================================================= */
+function renderIamView() {
+  setPageBar(
+    '组织与权限',
+    `<div class="tabs" style="border:none;">
+      <button class="tab-btn ${state.ui.iamTab === 'users' ? 'active' : ''}" onclick="setIamTab('users')">用户管理</button>
+      <button class="tab-btn ${state.ui.iamTab === 'roles' ? 'active' : ''}" onclick="setIamTab('roles')">角色与权限</button>
+      <button class="tab-btn ${state.ui.iamTab === 'org' ? 'active' : ''}" onclick="setIamTab('org')">组织机构</button>
+      <button class="tab-btn ${state.ui.iamTab === 'models' ? 'active' : ''}" onclick="setIamTab('models')">模型服务</button>
+    </div>`,
+    state.ui.iamTab === 'org'
+      ? `<button class="bz-btn-primary" onclick="openAddDeptModal()">+ 新建部门</button>`
+      : state.ui.iamTab === 'users'
+      ? `<button class="bz-btn-primary" onclick="openAddUserModal()">+ 新建用户</button>`
+      : ''
+  );
+
+  if (state.ui.iamTab === 'users') {
+    const allUsers = Object.values(state.users);
+    const filtered = state.ui.iamSelectedDept === 'ALL' ? allUsers : allUsers.filter(u => u.deptCode === state.ui.iamSelectedDept);
+    document.getElementById('pageContent').innerHTML = `
+      <div class="grid-iam" style="align-items:start;">
+        <div class="bz-surface stack-xs" style="padding:14px;">
+          <div class="sec-title" style="margin-bottom:4px;">组织架构树</div>
+          <button class="org-tree-btn ${state.ui.iamSelectedDept === 'ALL' ? 'active' : ''}" onclick="selectIamDept('ALL')">
+            <span>全部组织人员</span><span class="num">${allUsers.length}</span>
+          </button>
+          ${state.departments.map(d => `
+            <button class="org-tree-btn ${state.ui.iamSelectedDept === d.code ? 'active' : ''}" style="padding-left:${d.parent ? 22 : 10}px;" onclick="selectIamDept('${d.code}')">
+              <span>${d.parent ? '└ ' : ''}${d.name}</span>
+              <span class="num" style="color:var(--bz-text-subtle);">${d.headcount}</span>
+            </button>
+          `).join('')}
+        </div>
+
+        <div class="bz-surface">
+          <table class="bz-table">
+            <thead><tr><th>姓名</th><th>账号</th><th>所属部门与岗位</th><th>绑定角色</th><th>状态</th></tr></thead>
+            <tbody>
+              ${filtered.map(u => {
+                const r = state.rolesRbac.find(x => x.code === u.roleCode);
+                return `
+                  <tr>
+                    <td><strong>${u.displayName}</strong></td>
+                    <td style="font-family:monospace;color:var(--bz-text-muted);">@${u.username}</td>
+                    <td>${u.dept} · ${u.jobTitle}</td>
+                    <td><span class="bz-tag accent">${r ? r.name : u.roleCode}</span></td>
+                    <td><span class="bz-tag ok">正常</span></td>
+                  </tr>
+                `;
+              }).join('')}
+            </tbody>
+          </table>
+        </div>
+      </div>
+    `;
+    return;
+  }
+
+  if (state.ui.iamTab === 'roles') {
+    document.getElementById('pageContent').innerHTML = `
+      <div class="bz-surface">
+        <table class="bz-table">
+          <thead>
+            <tr>
+              <th>角色名称</th>
+              <th>数据域</th>
+              ${MENU_CATALOG.map(m => `<th style="text-align:center;">${m.label}</th>`).join('')}
+            </tr>
+          </thead>
+          <tbody>
+            ${state.rolesRbac.map(r => `
+              <tr>
+                <td><strong>${r.name}</strong></td>
+                <td><span class="bz-tag">${r.scope}</span></td>
+                ${MENU_CATALOG.map(m => `
+                  <td style="text-align:center;">
+                    <input type="checkbox" ${r.menus.includes(m.code) ? 'checked' : ''} onchange="toggleRoleMenuPerm('${r.code}','${m.code}',this.checked)" />
+                  </td>
+                `).join('')}
+              </tr>
+            `).join('')}
+          </tbody>
+        </table>
+      </div>
+    `;
+    return;
+  }
+
+  if (state.ui.iamTab === 'org') {
+    document.getElementById('pageContent').innerHTML = `
+      <div class="bz-surface">
+        <table class="bz-table">
+          <thead><tr><th>组织名称</th><th>编码</th><th>上级单位</th><th>负责人</th><th>编制人数</th></tr></thead>
+          <tbody>
+            ${state.departments.map(d => `
+              <tr>
+                <td style="padding-left:${d.parent ? 28 : 12}px;"><strong>${d.parent ? '└ ' : ''}${d.name}</strong></td>
+                <td style="font-family:monospace;color:var(--bz-text-muted);">${d.code}</td>
+                <td>${d.parent ? state.departments.find(x => x.code === d.parent)?.name : '—'}</td>
+                <td>${d.leader}</td>
+                <td class="num">${d.headcount}</td>
+              </tr>
+            `).join('')}
+          </tbody>
+        </table>
+      </div>
+    `;
+    return;
+  }
+
+  // Models tab
+  document.getElementById('pageContent').innerHTML = `
+    <div class="grid-2">
+      ${state.modelsConfig.map(m => `
+        <div class="bz-surface stack-xs">
+          <div style="display:flex;justify-content:space-between;align-items:center;">
+            <strong>${m.name}</strong><span class="bz-tag ok">${m.status}</span>
+          </div>
+          <div style="font-size:12px;color:var(--bz-text-muted);">${m.provider} · <span style="font-family:monospace;">${m.endpoint}</span></div>
+        </div>
+      `).join('')}
+    </div>
+  `;
+}
+
+/* =========================================================================
+   12. INTERACTIVE HANDLERS
+   ========================================================================= */
+function toggleAccountMenu() { state.ui.accountMenuOpen = !state.ui.accountMenuOpen; renderAccountArea(); }
+function switchAccount(uid) {
+  state.ui.currentUserCode = uid;
+  state.ui.accountMenuOpen = false;
+  document.getElementById('loginScreen').classList.remove('open');
+  const menus = getCurrentRoleRbac().menus;
+  if (!menus.includes(state.ui.activeMenu)) state.ui.activeMenu = menus[0];
+  renderAll();
+  showToast(`已切换账号：${getCurrentUser().displayName}`, 'ok');
+}
+function openLoginScreen() {
+  state.ui.accountMenuOpen = false;
+  document.getElementById('loginAccountList').innerHTML = ['u_admin','u_leader','u_emp'].map(uid => {
+    const u = state.users[uid], r = state.rolesRbac.find(x => x.code === u.roleCode);
+    return `
+      <div class="bz-card clickable" style="display:flex;justify-content:space-between;align-items:center;" onclick="switchAccount('${uid}')">
+        <div><strong>${u.displayName}</strong><div style="font-size:11.5px;color:var(--bz-text-muted);">${u.dept} · ${r.name}</div></div>
+        <span class="bz-tag accent">登录</span>
+      </div>
+    `;
+  }).join('');
+  document.getElementById('loginScreen').classList.add('open');
+}
+function setMenu(code) { state.ui.activeMenu = code; state.ui.accountMenuOpen = false; renderAll(); }
+function goDefaultMenu() { setMenu(getCurrentRoleRbac().menus[0]); }
+
+function runStrategyDecompose() {
+  const el = document.getElementById('strategyTextarea');
+  if (el) state.strategyText = el.value;
+  renderAll();
+  showToast('战略拆解完成', 'ok');
+}
+function toggleDraftItem(group, id, val) {
+  const it = state.strategyDraft[group].find(x => x.id === id);
+  if (it) it.adopt = val;
+  renderAll();
+}
+function applyStrategySelection() {
+  const list = state.strategyDraft.roles.filter(r => r.adopt);
+  list.forEach(dr => {
+    if (!state.rolesCatalog[dr.id]) {
+      state.rolesCatalog[dr.id] = {
+        id: dr.id, name: dr.name, family: dr.family,
+        workloadIndex: 0.78, workloadLevel: '均衡', concurrentFlows: 2, monthlyTasks: 26, stdHours: 160, actualHours: 125,
+        loadAdvice: '由战略拆解新建，当前负荷均衡。',
+        jd: [dr.summary],
+        capabilityTarget: { ai_collab: 88, domain_depth: 84, risk_control: 86, process_opt: 84, cross_team: 82, strategy_align: 86 },
+        relations3D: { workflows: ['采购合同评审流', '战略专项流'], tasks: ['AI 规则编排', '流程优化'], peers: ['合同合规专员', '研发架构负责'], systems: ['OA 连接器', 'AI 质检引擎'] }
+      };
+    }
+  });
+  showToast(`已应用 ${list.length} 个岗位与 ${state.strategyDraft.workflows.filter(w=>w.adopt).length} 条工作流`, 'ok');
+  renderAll();
+}
+
+function switchWorkflow(id) { state.ui.selectedWfId = id; state.ui.selectedNodeKey = state.workflows[id].nodes[0].key; state.ui.wfDiagnosed = false; renderAll(); }
+function selectWfNode(k) { state.ui.selectedNodeKey = k; renderAll(); }
+function diagnoseWorkflowIdle() { state.ui.wfDiagnosed = true; renderAll(); }
+function optimizeWorkflowParallel() {
+  const wf = state.workflows.wf_contract;
+  const n4 = wf.nodes.find(n => n.key === 'n4'), n5 = wf.nodes.find(n => n.key === 'n5'), n6 = wf.nodes.find(n => n.key === 'n6');
+  if (n4 && n5 && n6) {
+    n4.x = 640; n4.y = 30; n5.x = 640; n5.y = 144; n6.x = 885; n6.y = 88;
+    wf.edges = [
+      { from: 'n1', to: 'n2', waitH: 0.2 }, { from: 'n2', to: 'n3', waitH: 1.0 },
+      { from: 'n3', to: 'n4', waitH: 1.5 }, { from: 'n3', to: 'n5', waitH: 1.5 },
+      { from: 'n4', to: 'n6', waitH: 1.0 }, { from: 'n5', to: 'n6', waitH: 1.0 }
+    ];
+  }
+  renderAll();
+  showToast('已优化为并行终审', 'ok');
+}
+function generateNlWorkflow() {
+  const txt = (document.getElementById('nlWorkflowInput')?.value || '').trim();
+  const id = 'wf_nl_' + Date.now();
+  const name = txt ? txt.slice(0, 14) : '设备大修立项审批流';
+  state.workflows[id] = {
+    id, name,
+    nodes: [
+      { key: 'g1', name: '业务立项', roleId: 'r_pm', color: '#2563eb', type: 'HUMAN', workH: 1.0, x: 30, y: 92, connector: 'OA_CONTRACT', deliverable: '立项申请单', qcId: 'd_2' },
+      { key: 'g2', name: 'AI 预算质检', roleId: 'r_ai', color: '#0284c7', type: 'AI', workH: 0.1, x: 240, y: 92, connector: 'AI_ENGINE', deliverable: '预算质检卡', qcId: 'd_1' },
+      { key: 'g3', name: '技术评审', roleId: 'r_rd_lead', color: '#ea580c', type: 'HYBRID', workH: 2.0, x: 470, y: 30, connector: 'GITLAB_DEV', deliverable: '技术意见单', qcId: 'd_2' },
+      { key: 'g4', name: '财务核验', roleId: 'r_finance', color: '#059669', type: 'HUMAN', workH: 1.5, x: 470, y: 144, connector: 'FIN_ERP', deliverable: '预算核验单', qcId: 'd_4' },
+      { key: 'g5', name: '审批归档', roleId: 'r_leader', color: '#475569', type: 'HUMAN', workH: 0.4, x: 720, y: 92, connector: 'OA_CONTRACT', deliverable: '归档件', qcId: null }
+    ],
+    edges: [
+      { from: 'g1', to: 'g2', waitH: 0.2 }, { from: 'g2', to: 'g3', waitH: 1.2 }, { from: 'g2', to: 'g4', waitH: 1.2 },
+      { from: 'g3', to: 'g5', waitH: 0.8 }, { from: 'g4', to: 'g5', waitH: 0.8 }
+    ]
+  };
+  state.ui.selectedWfId = id;
+  state.ui.selectedNodeKey = 'g2';
+  renderAll();
+  showToast(`已生成「${name}」`, 'ok');
+}
+
+function selectRole3D(id) { state.ui.selectedRoleId = id; state.ui.selected3DNode = null; renderAll(); }
+function setRoleRightTab(t) { state.ui.roleRightTab = t; renderAll(); }
+function reset3DCamera() { graph3DState.rotX = 0.34; graph3DState.rotY = 0.45; graph3DState.zoom = 1.0; }
+function rebalanceRoleWorkload(id) {
+  const r = state.rolesCatalog[id];
+  if (!r) return;
+  r.workloadIndex = 0.89; r.workloadLevel = '均衡'; r.actualHours = 142;
+  r.loadAdvice = '已启用 AI 预审分流，当前负荷恢复均衡。';
+  renderAll();
+  showToast('已应用 AI 减负优化', 'ok');
+}
+
+function setDelivTab(t) { state.ui.delivTab = t; renderAll(); }
+function selectDeliverable(id) { state.ui.selectedDelivId = id; renderAll(); }
+function triggerConnectorPull(code, wfName, nodeName) {
+  const conn = state.connectors.find(c => c.code === code) || state.connectors[0];
+  conn.syncedCount += 1;
+  const id = 'd_s_' + Date.now();
+  state.deliverables.unshift({
+    id, title: `《${conn.category} 同步交付物 #${conn.syncedCount}》`, workflowName: wfName, nodeName,
+    empCode: 'u_emp', empName: '林致远', sourceType: 'CONNECTOR', sourceLabel: conn.code, time: '刚刚',
+    score: 9.0, pass: true, summary: '连接器自动拉取并完成 AI 规则质检，各项达标。',
+    dims: [{ name: '风险条款完整度', score: 9.2, ok: true }, { name: '合规红线校验', score: 9.0, ok: true }, { name: '修订可落地性', score: 8.8, ok: true }],
+    issues: []
+  });
+  state.ui.selectedDelivId = id;
+  renderAll();
+  showToast(`已从 ${conn.code} 拉取并完成质检（9.0）`, 'ok');
+}
+function openUploadDeliverableModal(wfName, nodeName) {
+  document.getElementById('modalBox').innerHTML = `
+    <div style="display:flex;justify-content:space-between;align-items:center;"><strong>上传交付物</strong><button class="bz-btn-ghost bz-btn-sm" onclick="closeModal()">✕</button></div>
+    <input class="bz-input" id="upDelivTitle" value="《2026 数据中心维保合同审查报告》" />
+    <div style="display:flex;justify-content:flex-end;gap:8px;">
+      <button class="bz-btn-secondary" onclick="closeModal()">取消</button>
+      <button class="bz-btn-primary" onclick="confirmUploadDeliverable('${wfName}','${nodeName}')">上传并质检</button>
+    </div>
+  `;
+  document.getElementById('modalBackdrop').classList.add('open');
+}
+function confirmUploadDeliverable(wfName, nodeName) {
+  const title = (document.getElementById('upDelivTitle')?.value || '新建交付物').trim();
+  const id = 'd_u_' + Date.now();
+  state.deliverables.unshift({
+    id, title, workflowName: wfName, nodeName, empCode: 'u_emp', empName: '林致远', sourceType: 'UPLOAD', sourceLabel: '节点上传', time: '刚刚',
+    score: 8.9, pass: true, summary: 'AI 规则质检通过。',
+    dims: [{ name: '风险条款完整度', score: 9.1, ok: true }, { name: '合规红线校验', score: 8.9, ok: true }, { name: '修订可落地性', score: 8.7, ok: true }],
+    issues: []
+  });
+  state.ui.selectedDelivId = id;
+  closeModal(); renderAll();
+  showToast('质检完成（8.9 / 10）', 'ok');
+}
+
+function selectOkrEmp(c) { state.ui.selectedOkrEmp = c; renderAll(); }
+function setOkrTab(t) { state.ui.okrLeftTab = t; renderAll(); }
+function setOkrGrade(c, g) { state.employees[c].review.grade = g; renderAll(); }
+function setOkrVerdict(c, v) { state.employees[c].review.verdict = v; renderAll(); }
+function submitOkrReview(c) {
+  const emp = state.employees[c];
+  const txt = document.getElementById('okrCommentInput')?.value;
+  if (txt !== undefined) emp.review.comment = txt;
+  emp.review.submitted = true;
+  renderAll();
+  showToast('评定已提交', 'ok');
+}
+
+function selectGrowthEmp(c) { state.ui.selectedGrowthEmp = c; renderAll(); }
+function openMbtiTestModal(c) {
+  const emp = state.employees[c];
+  document.getElementById('modalBox').innerHTML = `
+    <div style="display:flex;justify-content:space-between;align-items:center;"><strong>MBTI 测评</strong><button class="bz-btn-ghost bz-btn-sm" onclick="closeModal()">✕</button></div>
+    <div style="display:flex;gap:8px;flex-wrap:wrap;">
+      ${['INTJ','ISTJ','ENFP','ENTJ','ISTP','ESFJ'].map(t => `<button class="bz-btn-secondary ${emp.mbti===t?'bz-btn-primary':''}" onclick="setEmpMbti('${c}','${t}')">${t} · ${MBTI_TITLES[t]}</button>`).join('')}
+    </div>
+  `;
+  document.getElementById('modalBackdrop').classList.add('open');
+}
+function setEmpMbti(c, code) {
+  const e = state.employees[c];
+  e.mbti = code;
+  e.mbtiScores = { I: code[0]==='I'?76:34, N: code[1]==='N'?82:36, T: code[2]==='T'?80:38, J: code[3]==='J'?74:40 };
+  closeModal(); renderAll();
+  showToast(`性格已更新为 ${code}`, 'ok');
+}
+function completeEmpTraining(c, id) {
+  const emp = state.employees[c], tr = emp.trainings.find(t => t.id === id);
+  if (!tr || tr.status === 'COMPLETED') return;
+  tr.status = 'COMPLETED'; tr.completedAt = '2026-12-24';
+  Object.entries(tr.deltas).forEach(([k, v]) => { emp.radarScores[k] = Math.min(100, (emp.radarScores[k] || 0) + v); });
+  renderAll();
+  showToast('培训已验收，雷达图已更新', 'ok');
+}
+
+function setConnTab(t) { state.ui.connTab = t; renderAll(); }
+function openAddConnectorModal() {
+  document.getElementById('modalBox').innerHTML = `
+    <div style="display:flex;justify-content:space-between;align-items:center;"><strong>新增业务连接器</strong><button class="bz-btn-ghost bz-btn-sm" onclick="closeModal()">✕</button></div>
+    <input class="bz-input" id="ncCode" value="HR_LMS_SYS" placeholder="编码" />
+    <input class="bz-input" id="ncName" value="集团在线学习系统 (LMS)" placeholder="系统名称" />
+    <input class="bz-input" id="ncUrl" value="https://lms.group.internal/api/v1" placeholder="Base URL" />
+    <div style="display:flex;justify-content:flex-end;gap:8px;">
+      <button class="bz-btn-secondary" onclick="closeModal()">取消</button>
+      <button class="bz-btn-primary" onclick="confirmAddConnector()">保存</button>
+    </div>
+  `;
+  document.getElementById('modalBackdrop').classList.add('open');
+}
+function confirmAddConnector() {
+  const code = (document.getElementById('ncCode')?.value || 'EXT_SYS').trim();
+  const name = (document.getElementById('ncName')?.value || '外部系统').trim();
+  const baseUrl = (document.getElementById('ncUrl')?.value || 'https://api.internal').trim();
+  state.connectors.push({
+    code, name, category: 'LMS', protocol: 'REST_API', accessMode: 'READ_ONLY', authType: 'BEARER_TOKEN',
+    baseUrl, queryEndpoint: 'GET /records', writeEndpoint: '—', boundObject: 'TrainingRecord', boundNode: '能力与培养 · 培训同步',
+    masked: ['phone'], status: 'ACTIVE', syncedCount: 0, mappings: ['course_id → training_id']
+  });
+  closeModal(); renderAll(); showToast(`已新增 ${code}`, 'ok');
+}
+
+function setIamTab(t) { state.ui.iamTab = t; renderAll(); }
+function selectIamDept(c) { state.ui.iamSelectedDept = c; renderAll(); }
+function toggleRoleMenuPerm(rc, mc, checked) {
+  const r = state.rolesRbac.find(x => x.code === rc);
+  if (!r) return;
+  if (checked && !r.menus.includes(mc)) r.menus.push(mc);
+  if (!checked) r.menus = r.menus.filter(m => m !== mc);
+  renderAll();
+  showToast('权限已更新', 'ok');
+}
+function openAddDeptModal() {
+  document.getElementById('modalBox').innerHTML = `
+    <div style="display:flex;justify-content:space-between;align-items:center;"><strong>新建部门</strong><button class="bz-btn-ghost bz-btn-sm" onclick="closeModal()">✕</button></div>
+    <input class="bz-input" id="ndName" value="供应链与招采中心" placeholder="部门名称" />
+    <input class="bz-input" id="ndLeader" value="周明哲" placeholder="负责人" />
+    <div style="display:flex;justify-content:flex-end;gap:8px;">
+      <button class="bz-btn-secondary" onclick="closeModal()">取消</button>
+      <button class="bz-btn-primary" onclick="confirmAddDept()">创建</button>
+    </div>
+  `;
+  document.getElementById('modalBackdrop').classList.add('open');
+}
+function confirmAddDept() {
+  const name = (document.getElementById('ndName')?.value || '新部门').trim();
+  const leader = (document.getElementById('ndLeader')?.value || '待定').trim();
+  state.departments.push({ code: 'DEPT_' + Date.now(), parent: 'GROUP_HQ', name, leader, headcount: 6 });
+  closeModal(); renderAll(); showToast(`已创建部门：${name}`, 'ok');
+}
+function openAddUserModal() {
+  document.getElementById('modalBox').innerHTML = `
+    <div style="display:flex;justify-content:space-between;align-items:center;"><strong>新建用户</strong><button class="bz-btn-ghost bz-btn-sm" onclick="closeModal()">✕</button></div>
+    <input class="bz-input" id="nuName" value="陈思源" placeholder="姓名" />
+    <input class="bz-input" id="nuJob" value="法务复核专员" placeholder="岗位" />
+    <div style="display:flex;justify-content:flex-end;gap:8px;">
+      <button class="bz-btn-secondary" onclick="closeModal()">取消</button>
+      <button class="bz-btn-primary" onclick="confirmAddUser()">创建</button>
+    </div>
+  `;
+  document.getElementById('modalBackdrop').classList.add('open');
+}
+function confirmAddUser() {
+  const name = (document.getElementById('nuName')?.value || '新员工').trim();
+  const job = (document.getElementById('nuJob')?.value || '专员').trim();
+  const code = 'u_' + Date.now();
+  state.users[code] = { userCode: code, username: 'user.' + code.slice(-3), displayName: name, roleCode: 'ROLE_EMPLOYEE', deptCode: 'DEPT_COMP', dept: '合规与风控部', jobTitle: job, badge: name[0], status: 'ACTIVE' };
+  closeModal(); renderAll(); showToast(`已创建用户：${name}`, 'ok');
+}
+
+function closeModal() { document.getElementById('modalBackdrop').classList.remove('open'); }
+function showToast(msg, tone = '') {
+  const w = document.getElementById('toastWrap');
+  const el = document.createElement('div');
+  el.className = 'toast-pill ' + tone;
+  el.textContent = msg;
+  w.appendChild(el);
+  setTimeout(() => el.remove(), 2400);
+}
+
+/* =========================================================================
+   13. VIEW 0: VIZOR COMMUNITY UI PORT — HR Q&A WORKSPACE (/hr_qa)
+   Real Three.js silk-scene iframe + CornerTelemetry + 49-line GeoGlobe +
+   Orbiting Jellyfish Capsules + Bottom Glass Dock & Expanded Chat + Memories
+   ========================================================================= */
+let vizorGlobeRaf = null;
+let vizorClockTimer = null;
+let vizorStreamTimer = null;
+let vizorGlobeMotion = { angle: 120.1551, tilt: 30.2741, drag: null, suppressClick: false };
+
+// Stylized geographic silhouettes from vizor-community-ui/src/GeoGlobe.jsx
+const VZ_GEO_LAND = [
+  [-168,70,-140,70,-125,58,-123,45,-105,22,-88,17,-81,25,-80,32,-64,48,-80,60,-110,73,-168,70],
+  [-81,12,-68,10,-48,-4,-35,-10,-44,-24,-53,-34,-68,-55,-75,-40,-80,-10,-81,12],
+  [-53,60,-43,60,-22,76,-42,83,-60,76,-53,60],
+  [-17,36,8,37,32,31,44,12,51,11,40,-12,31,-29,18,-35,10,-20,-3,4,-17,15,-17,36],
+  [-10,36,-10,55,10,60,27,71,60,70,95,77,140,70,179,64,160,51,142,46,130,35,122,24,108,20,104,2,98,7,80,8,72,22,55,26,42,12,32,31,20,40,-10,36],
+  [112,-11,132,-12,146,-20,153,-29,138,-39,115,-33,112,-11],
+  [47,-13,50,-18,47,-26,44,-24,47,-13],
+  [130,31,141,43,145,44,141,35,130,31],
+  [166,-35,178,-38,173,-46,166,-45,166,-35]
+];
+
+function cleanupVizorTimers() {
+  if (vizorGlobeRaf) { cancelAnimationFrame(vizorGlobeRaf); vizorGlobeRaf = null; }
+  if (vizorClockTimer) { clearInterval(vizorClockTimer); vizorClockTimer = null; }
+  if (vizorStreamTimer) { clearInterval(vizorStreamTimer); vizorStreamTimer = null; }
+}
+
+function syncVizorSilkState(silkState = 'idle') {
+  const frame = document.getElementById('vizorSilkFrame');
+  if (!frame || !frame.contentWindow) return;
+  try {
+    frame.contentWindow.postMessage({
+      type: 'vizor-silk-layout',
+      state: silkState,
+      paused: !!state.ui.hrSilkPaused,
+      compact: false
+    }, '*');
+  } catch {}
+}
+
+function toggleVizorSilkPause() {
+  state.ui.hrSilkPaused = !state.ui.hrSilkPaused;
+  syncVizorSilkState('idle');
+  renderHrQaView(true);
+}
+
+function getVizorMarkSvg() {
+  return `
+    <svg class="vizor-logo-image" viewBox="0 0 64 56" fill="none" aria-hidden="true">
+      <defs>
+        <linearGradient id="vzMarkA" x1="6" y1="6" x2="58" y2="50" gradientUnits="userSpaceOnUse">
+          <stop offset="0%" stop-color="#d8e9f2"/>
+          <stop offset="52%" stop-color="#9bcbdc"/>
+          <stop offset="100%" stop-color="#d6bf96"/>
+        </linearGradient>
+        <linearGradient id="vzMarkB" x1="32" y1="8" x2="32" y2="48" gradientUnits="userSpaceOnUse">
+          <stop offset="0%" stop-color="#ff8a7e" stop-opacity="0.95"/>
+          <stop offset="100%" stop-color="#d6bf96" stop-opacity="0.85"/>
+        </linearGradient>
+      </defs>
+      <path d="M8 10L28.5 48H35.5L56 10H45.8L32 36.2L18.2 10H8Z" fill="url(#vzMarkA)"/>
+      <path d="M24 10L32 25.5L40 10H33.8L32 13.8L30.2 10H24Z" fill="url(#vzMarkB)"/>
+      <circle cx="32" cy="49.5" r="2.2" fill="#d6bf96"/>
+    </svg>
+  `;
+}
+
+function renderHrQaView(preserveShell = false) {
+  const pageBar = document.getElementById('pageBar');
+  const pageContent = document.getElementById('pageContent');
+  pageBar.style.display = 'none';
+  pageContent.style.overflow = 'hidden';
+  pageContent.style.padding = '8px 12px 12px';
+
+  const u = getCurrentUser();
+  const rbac = getCurrentRoleRbac();
+  const rolesArr = Object.values(state.rolesCatalog);
+  const avgLoad = +(rolesArr.reduce((s, r) => s + r.workloadIndex, 0) / rolesArr.length).toFixed(2);
+  const peakLoad = Math.max(...rolesArr.map(r => r.workloadIndex)).toFixed(2);
+  const wfTime = calcWorkflowTiming(state.workflows.wf_contract);
+  const qcAvg = calcEmpQcAvg('u_emp');
+  const emp = state.employees.u_emp;
+  const target = state.rolesCatalog[emp.roleId].capabilityTarget;
+  const matchRate = calcMatchRate(emp.radarScores, target);
+  const trainPct = Math.round((emp.trainings.filter(t => t.status === 'COMPLETED').length / emp.trainings.length) * 100);
+
+  const isChatOpen = state.ui.hrQaView === 'chat' || state.ui.hrQaExpanded;
+  const isMemories = state.ui.hrQaView === 'memories';
+  const activeNav = isMemories ? 'memories' : isChatOpen ? 'conversation' : 'workspace';
+
+  const now = new Date();
+  const timeStr = now.toLocaleTimeString('zh-CN', { hourCycle: 'h23', hour: '2-digit', minute: '2-digit', second: '2-digit' });
+  const dateStr = now.toLocaleDateString('zh-CN', { month: 'long', day: 'numeric', weekday: 'long' });
+
+  // Build shell once if preserving WebGL silk iframe, otherwise mount fresh
+  let shell = preserveShell ? document.getElementById('vizorShellRoot') : null;
+  if (!shell) {
+    cleanupVizorTimers();
+    pageContent.innerHTML = `
+      <div id="vizorShellRoot" class="vizor-shell">
+        <iframe id="vizorSilkFrame" class="vizor-silk-background" src="./vizor-silk-scene.html" title="VIZOR Silk Ribbon Starfield" onload="syncVizorSilkState('idle')"></iframe>
+        <div class="vizor-stage-vignette" aria-hidden="true"></div>
+        <div id="vizorOverlayMount" style="position:absolute;inset:0;z-index:4;pointer-events:none;"></div>
+      </div>
+    `;
+    shell = document.getElementById('vizorShellRoot');
+  }
+
+  shell.classList.toggle('vizor-chat-open', isChatOpen && !isMemories);
+  shell.classList.toggle('vizor-memories-open', isMemories);
+  syncVizorSilkState('idle');
+
+  const orbitModules = [
+    { id: 'roles',    en: 'WORKLOAD', zh: '岗位负荷分析', val: rolesArr.length,      color: '#a7d4e7', left: 'calc(50% - 138px)', top: '27%', q: '分析当前各岗位负荷，哪些岗位工作量过重？', icon: 'M12 3l9 4.5v9L12 21l-9-4.5v-9L12 3z' },
+    { id: 'workflow', en: 'WORKFLOW', zh: '流程空转诊断', val: wfTime.idlePct + '%', color: '#d6bf96', left: 'calc(50% + 138px)', top: '27%', q: '诊断采购合同工作流是否存在单节点快但流程空转？', icon: 'M4 6h16M4 12h10M4 18h16' },
+    { id: 'okr',      en: 'OKR & QC', zh: 'OKR 与质检',   val: qcAvg,                color: '#9fdccf', left: 'calc(50% - 146px)', top: '53%', q: '汇总林致远本周期 OKR、交付物 AI 质检与并发修正滞留时间', icon: 'M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z' },
+    { id: 'growth',   en: 'SKILLS',   zh: '能力与培养',   val: emp.mbti,             color: '#c8c0f0', left: 'calc(50% + 146px)', top: '53%', q: '结合企业战略与 MBTI，查林致远的能力雷达短板和培养建议', icon: 'M12 14l9-5-9-5-9 5 9 5z' }
+  ];
+
+  const loadHistory = [42, 46, 51, 48, 56, 62, 59, 68, 72, 69, 76, 82, 78, 85, 81, 86];
+  const qcHistory   = [72, 74, 73, 76, 79, 81, 80, 84, 83, 86, 85, 88, 87, 89, 88, 88];
+  const toPoints = (arr) => arr.map((v, i) => `${(i * 220) / (arr.length - 1)},${61 - v * 0.56}`).join(' ');
+
+  const qFilter = (state.ui.hrMemoryQuery || '').trim().toLowerCase();
+  const filteredMemories = state.hrSessions.filter(s => !qFilter || s.title.toLowerCase().includes(qFilter) || s.tag.toLowerCase().includes(qFilter));
+
+  const overlay = document.getElementById('vizorOverlayMount');
+  overlay.innerHTML = `
+    <!-- Vizor Top Header -->
+    <header class="vizor-header">
+      <button type="button" class="vizor-brand" onclick="setHrQaView('workspace')">
+        ${getVizorMarkSvg()}
+        <span class="vizor-brand-wordmark">
+          ROLECRAFT<span class="vizor-brand-sub">/ HR CENTER</span>
+          <small>智能人力神经工作空间</small>
+        </span>
+      </button>
+
+      <nav aria-label="人力问答导航">
+        <button type="button" class="${activeNav === 'workspace' ? 'active' : ''}" onclick="setHrQaView('workspace')">
+          <span>工作台</span>
+          <small>WORKSPACE</small>
+        </button>
+        <button type="button" class="${activeNav === 'conversation' ? 'active' : ''}" onclick="setHrQaView('chat')">
+          <span>对话</span>
+          <small>CONVERSATION</small>
+        </button>
+        <button type="button" class="${activeNav === 'memories' ? 'active' : ''}" onclick="setHrQaView('memories')">
+          <span>会话记忆</span>
+          <small>MEMORIES</small>
+        </button>
+      </nav>
+
+      <div class="vizor-header-actions">
+        <button type="button" class="vizor-skin-toggle" onclick="toggleVizorSilkPause()" title="暂停或恢复背景动态渲染">
+          ${state.ui.hrSilkPaused ? '▶ 恢复动效' : '⏸ 静谧模式'}
+        </button>
+        <button type="button" class="vizor-skin-toggle" onclick="setMenu('roles')" title="打开 3D 岗位关系图">
+          3D 岗位图 ↗
+        </button>
+      </div>
+    </header>
+
+    <!-- Observatory Scene (Orbit Ring + Orbiting Jellyfish Capsules + Left/Right Telemetry HUDs) -->
+    <div class="vizor-scene">
+      ${!isMemories ? `
+        <svg class="vz-orbit" viewBox="0 0 1200 720" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+          <defs>
+            <radialGradient id="vz-orbit-hole"><stop offset=".58" stop-color="#000"/><stop offset="1" stop-color="#000" stop-opacity="0"/></radialGradient>
+            <mask id="vz-orbit-mask" maskUnits="userSpaceOnUse" x="-10%" y="-10%" width="120%" height="120%">
+              <rect x="-10%" y="-10%" width="120%" height="120%" fill="#fff"/>
+              <ellipse cx="600" cy="645" rx="330" ry="155" fill="url(#vz-orbit-hole)"/>
+            </mask>
+          </defs>
+          <g mask="url(#vz-orbit-mask)">
+            <ellipse cx="600" cy="340" rx="305" ry="198" class="o-line"/>
+            <ellipse cx="600" cy="340" rx="312" ry="205" class="o-ticks" pathLength="360"/>
+            <ellipse cx="600" cy="340" rx="312" ry="205" class="o-ticks major" pathLength="360"/>
+          </g>
+        </svg>
+
+        <div class="vz-orbit-layer">
+          <svg width="0" height="0" aria-hidden="true" style="position:absolute;pointer-events:none;">
+            <defs>
+              <filter id="vz-jelly-key" color-interpolation-filters="sRGB" x="0" y="0" width="100%" height="100%">
+                <feColorMatrix type="matrix" values="1.3 0 0 0 0  0 1.3 0 0 0  0 0 1.3 0 0  2.4 2.4 2.4 0 -0.14"/>
+              </filter>
+            </defs>
+          </svg>
+          ${orbitModules.map(m => `
+            <button type="button" class="jelly" style="left:${m.left};top:${m.top};--mod:${m.color};" onclick="askHrQuestion('${m.q}')" title="${m.zh}">
+              <img src="./vizor-jellyfish.jpg" alt=""/>
+            </button>
+            <button type="button" data-module="${m.id}" class="jelly-label" style="left:${m.left};top:${m.top};--mod:${m.color};" onclick="askHrQuestion('${m.q}')">
+              <span class="jl-icon">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="${m.icon}"/>
+                </svg>
+              </span>
+              <span class="jl-name">${m.zh}<em>${m.en}</em></span>
+              <span class="jl-count">${m.val}</span>
+            </button>
+          `).join('')}
+        </div>
+      ` : ''}
+
+      <!-- LEFT PANEL: HR NODE / 组织遥测 (Exact CornerTelemetry.jsx SystemNodeCard port) -->
+      <section class="vz-sys-panel" aria-label="组织与岗位遥测">
+        <div class="vz-widget-caption">
+          <i></i> HR NODE <span>组织 / 遥测</span>
+        </div>
+        <div class="vz-clock">${avgLoad}<em>IDX</em></div>
+        <div class="vz-date">平均岗位负荷 · 全集团 64 人在岗</div>
+
+        <div class="vz-geo vz-sys-chart">
+          <svg viewBox="0 0 220 64" preserveAspectRatio="none" aria-label="负荷与质检趋势">
+            <path d="M0 63H220M0 32H220M0 1H220" stroke="#adcfe31a" fill="none"/>
+            <polyline fill="none" stroke="#9cdef1" stroke-width="1.4" points="${toPoints(loadHistory)}"/>
+            <polyline fill="none" stroke="#ffd27d" stroke-width="1.15" points="${toPoints(qcHistory)}"/>
+          </svg>
+          <div class="vz-geo-name">
+            <i></i> 效能曲线 <small>负荷峰值 ${peakLoad} · 质检金线</small>
+          </div>
+          <div class="vz-geo-source">AI 质检引擎 · 4 业务连接器实时同步</div>
+        </div>
+
+        <div class="vz-weather-now">
+          <b>${qcAvg}</b>
+          <span>AI 质检均分<small>本周期 ${state.deliverables.length} 份交付物已检</small></span>
+        </div>
+
+        <div class="vz-forecast">
+          <div><span>编制</span><b>64 人</b><small>5 部门</small></div>
+          <div><span>空转</span><b>${wfTime.idlePct}%</b><small>${wfTime.waitTotal}h 等待</small></div>
+          <div><span>培训</span><b>${trainPct}%</b><small>${emp.mbti}</small></div>
+        </div>
+
+        <div class="vz-geo-coords vz-sys-rows">
+          <span>合同合规专员<b>负荷 1.38 · 过载</b></span>
+          <span>研发架构负责<b>负荷 1.08 · 饱和</b></span>
+        </div>
+
+        <div class="vz-stream-fill" aria-label="实时组织采样数据流">
+          <div class="vz-stream-title">
+            <span><i></i> TELEMETRY STREAM</span>
+            <b>LIVE</b>
+          </div>
+          <div class="vz-stream-bus" aria-hidden="true">
+            <div class="vz-stream-lane lane-0">
+              <span>LOAD</span><div><i></i><b></b><em></em></div><strong>${Math.round((avgLoad / 1.5) * 100)}%</strong>
+            </div>
+            <div class="vz-stream-lane lane-1">
+              <span>FLOW</span><div><i></i><b></b><em></em></div><strong>${wfTime.idlePct}%</strong>
+            </div>
+            <div class="vz-stream-lane lane-2">
+              <span>QC</span><div><i></i><b></b><em></em></div><strong>${Math.round(qcAvg * 10)}%</strong>
+            </div>
+          </div>
+          <div class="vz-stream-columns">
+            <span>采样时间</span><span>负荷</span><span>空转</span><span>质检</span>
+          </div>
+          <div class="vz-stream-log" id="vzStreamLog">
+            ${state.hrStreamRows.map((r, i) => `
+              <div class="vz-stream-row" style="opacity:${Math.max(0.36, 1 - i * 0.1).toFixed(2)}">
+                <time>${r.at}</time>
+                <span>${r.load.toFixed(2)}</span>
+                <span>${r.idle}%</span>
+                <span>${r.qc.toFixed(1)}</span>
+              </div>
+            `).join('')}
+          </div>
+          <div class="vz-stream-bottom">
+            <span>业务底座遥测 / 2.5s 更新</span><i></i><i></i><i></i><span>DATA FLOW</span>
+          </div>
+        </div>
+        <footer>● 实时联动 · 岗位库 / 工作流 / 连接器</footer>
+      </section>
+
+      <!-- RIGHT PANEL: LOCAL NODE / 组织上下文 + Real 49-line Draggable GeoGlobe -->
+      <section class="vz-weather-panel" aria-label="组织上下文与地理参考">
+        <div class="vz-widget-caption">
+          <i></i> LOCAL NODE <span>组织 / 上下文</span>
+        </div>
+        <div class="vz-clock" id="vzClockText">${timeStr}</div>
+        <div class="vz-date">${dateStr}</div>
+
+        <div class="vz-geo">
+          <button type="button" class="vz-globe-button" onclick="toggleVizorGeoCoords()" aria-expanded="${state.ui.hrGeoExpanded}">
+            <canvas id="vzGeoGlobeCanvas" style="touch-action:none;cursor:grab;user-select:none;" title="拖动旋转地球，松手继续自转"></canvas>
+            <span class="vz-geo-name"><i></i>集团总部 · 杭州<small>${state.ui.hrGeoExpanded ? '收起坐标 −' : '坐标详情 +'}</small></span>
+          </button>
+          <div class="vz-geo-source">拖动旋转 · 集团组织节点参考点</div>
+          ${state.ui.hrGeoExpanded ? `
+            <div class="vz-geo-coords">
+              <span>纬度 <b>30.2741° N</b></span>
+              <span>经度 <b>120.1551° E</b></span>
+              <span>权限域 <b>${rbac.scope}</b></span>
+            </div>
+          ` : ''}
+        </div>
+
+        <div class="vz-geo-actions">
+          <button type="button" class="vz-route-btn" onclick="setMenu('connector')">连接器 (${state.connectors.length}) ↗</button>
+          <button type="button" class="vz-route-btn" onclick="setMenu('iam')">组织权限 ↗</button>
+        </div>
+
+        <div class="vz-weather-now">
+          <b>${matchRate}%</b>
+          <span>人岗匹配度<small>${u.displayName} · ${u.jobTitle}</small></span>
+        </div>
+
+        <div class="vz-forecast">
+          <div><span>角色</span><b>${rbac.name.slice(0, 4)}</b><small>${rbac.dataScope}</small></div>
+          <div><span>部门</span><b>${u.dept.slice(0, 4)}</b><small>在线</small></div>
+          <div><span>模型</span><b>R1</b><small>内网</small></div>
+        </div>
+
+        <footer>● 岗位智造底座 · 权限域 ${rbac.scope}</footer>
+      </section>
+    </div>
+
+    <!-- MEMORIES SUBPAGE (Vizor Subspace Module Browser) -->
+    ${isMemories ? `
+      <section class="vizor-memories-stage" aria-label="会话记忆">
+        <div class="module-browser-heading">
+          <div>
+            <div class="module-eyebrow">HR MEMORIES · CONVERSATION ARCHIVE</div>
+            <h1>会话记忆</h1>
+          </div>
+          <div class="module-total">${String(state.hrSessions.length).padStart(2, '0')}<small>已归档记录</small></div>
+        </div>
+        <div class="module-search">
+          <span>⌕</span>
+          <input type="text" value="${state.ui.hrMemoryQuery}" placeholder="检索历史问答（岗位负荷 / 流程空转 / OKR / MBTI）..." oninput="updateHrMemoryQuery(this.value)"/>
+        </div>
+        <div class="module-list-caption">
+          <span>会话主题</span>
+          <span>点击恢复至对话</span>
+        </div>
+        <div class="vz-mem-list">
+          ${filteredMemories.map((s, idx) => `
+            <button type="button" class="vz-fan-row ${state.ui.hrActiveSessionId === s.id ? 'active' : ''}" onclick="openHrMemorySession('${s.id}')">
+              <span class="fi-dot"></span>
+              <span class="fi-index">${String(idx + 1).padStart(2, '0')}</span>
+              <span class="fi-body">
+                <span class="fi-title">${s.title}</span>
+                <span class="fi-tag">${s.tag} · ${s.time}</span>
+              </span>
+            </button>
+          `).join('')}
+        </div>
+      </section>
+    ` : ''}
+
+    <!-- SIGNATURE BOTTOM .vizor-conversation GLASS DOCK (Collapses or Expands smoothly) -->
+    <section class="vizor-conversation" aria-label="与岗位智造人力助手对话" style="pointer-events:auto;">
+      <div class="vizor-chat-heading">
+        <span>
+          <i></i>
+          <span>与 岗位智造人力助手 对话</span>
+          <span class="vz-ws-chip">${u.dept}</span>
+        </span>
+        <button type="button" onclick="toggleHrQaExpand()">
+          ${isChatOpen ? '收起消息 ↓' : '展开消息 ↑'}
+        </button>
+      </div>
+
+      <div class="vizor-messages" id="vizorChatList" ${isChatOpen ? '' : 'hidden'}>
+        ${state.hrMessages.map(m => `
+          <div class="vz-msg ${m.role}">
+            <div class="vz-msg-meta">
+              ${m.role === 'ai' ? '<i></i><span>ROLECRAFT AI · 业务底座检索</span>' : `<span>${u.displayName} · ${rbac.name}</span>`}
+            </div>
+            <div>${m.text}</div>
+            ${m.table ? `
+              <table>
+                <thead><tr>${m.table[0].map(h => `<th>${h}</th>`).join('')}</tr></thead>
+                <tbody>${m.table.slice(1).map(row => `<tr>${row.map(c => `<td>${c}</td>`).join('')}</tr>`).join('')}</tbody>
+              </table>
+            ` : ''}
+            ${m.card ? `
+              <div class="vz-inline-card">
+                <div>
+                  <div style="font-size:10.5px;color:#d6bf96;letter-spacing:.6px;">${m.card.tag}</div>
+                  <div style="font-size:12.5px;color:#edf5f8;margin-top:2px;">${m.card.summary}</div>
+                </div>
+                <button type="button" onclick="setMenu('${m.card.menu}')">${m.card.btnLabel} ↗</button>
+              </div>
+            ` : ''}
+          </div>
+        `).join('')}
+      </div>
+
+      <div class="vizor-composer">
+        <div class="vizor-composer-card">
+          <textarea id="vizorQaInput" rows="1" placeholder="发消息或发起人力分析，如：哪个岗位工作量过重、采购合同流是否空转、林致远 OKR 与培养建议..." onkeydown="if(event.key==='Enter'&&!event.shiftKey){event.preventDefault();submitHrQuestion();}"></textarea>
+          <div class="vizor-composer-bar">
+            <div class="vizor-composer-left">
+              <span class="vz-pill-tag">${rbac.scope}</span>
+              <button type="button" class="vz-quick-chip" onclick="askHrQuestion('分析当前各岗位负荷，哪些岗位工作量过重？')">岗位负荷</button>
+              <button type="button" class="vz-quick-chip" onclick="askHrQuestion('诊断采购合同工作流是否存在单节点快但流程空转？')">流程空转</button>
+              <button type="button" class="vz-quick-chip" onclick="askHrQuestion('汇总林致远本周期 OKR、交付物 AI 质检与并发修正滞留时间')">OKR 评定</button>
+            </div>
+            <div class="vizor-composer-right">
+              <span class="vz-model-badge">DeepSeek-R1</span>
+              <button type="button" class="vizor-send-primary" onclick="submitHrQuestion()" title="发送">↑</button>
+            </div>
+          </div>
+        </div>
+        <div class="vizor-composer-telemetry">
+          <span>182 tok/s · 业务底座命中 99%</span>
+          <span>${u.displayName} · ${rbac.name}</span>
+        </div>
+      </div>
+    </section>
+  `;
+
+  if (isChatOpen) {
+    const listEl = document.getElementById('vizorChatList');
+    if (listEl) listEl.scrollTop = listEl.scrollHeight;
+  }
+
+  initVizorGeoGlobe();
+  startVizorLiveTickers();
+}
+
+function initVizorGeoGlobe() {
+  if (vizorGlobeRaf) { cancelAnimationFrame(vizorGlobeRaf); vizorGlobeRaf = null; }
+  const canvas = document.getElementById('vzGeoGlobeCanvas');
+  if (!canvas) return;
+  const ctx = canvas.getContext('2d');
+  if (!ctx) return;
+
+  const dpr = Math.min(window.devicePixelRatio || 1, 2);
+  canvas.width = 480 * dpr;
+  canvas.height = 250 * dpr;
+  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+  const lat = 30.2741, lon = 120.1551;
+  const m = vizorGlobeMotion;
+
+  canvas.onpointerdown = (e) => {
+    if (e.button !== 0) return;
+    m.suppressClick = false;
+    m.drag = { id: e.pointerId, x: e.clientX, y: e.clientY, angle: m.angle, tilt: m.tilt, moved: false };
+    try { canvas.setPointerCapture(e.pointerId); } catch {}
+    canvas.style.cursor = 'grabbing';
+  };
+  canvas.onpointermove = (e) => {
+    const d = m.drag;
+    if (!d || d.id !== e.pointerId) return;
+    const dx = e.clientX - d.x, dy = e.clientY - d.y;
+    if (Math.hypot(dx, dy) > 4) d.moved = true;
+    if (!d.moved) return;
+    const scale = 480 / Math.max(1, canvas.getBoundingClientRect().width);
+    m.angle = d.angle - dx * scale * 0.5;
+    m.tilt = Math.max(-75, Math.min(75, d.tilt + dy * scale * 0.4));
+  };
+  const endDrag = (e) => {
+    if (!m.drag || m.drag.id !== e.pointerId) return;
+    m.suppressClick = m.drag.moved;
+    m.drag = null;
+    canvas.style.cursor = 'grab';
+    try { if (canvas.hasPointerCapture(e.pointerId)) canvas.releasePointerCapture(e.pointerId); } catch {}
+  };
+  canvas.onpointerup = endDrag;
+  canvas.onpointercancel = endDrag;
+
+  let last = 0;
+  const start = performance.now();
+  function draw(now) {
+    if (!document.getElementById('vzGeoGlobeCanvas')) return;
+    vizorGlobeRaf = requestAnimationFrame(draw);
+    if (document.hidden) { last = now; return; }
+    if (now - last < 85) return;
+    const dt = last ? Math.min((now - last) / 1000, 0.1) : 0;
+    last = now;
+    if (!m.drag && !state.ui.hrSilkPaused) m.angle = (m.angle + dt * 6) % 360;
+
+    const t = (now - start) / 1000, angle = m.angle, tilt = m.tilt, R = 94, cx = 240, cy = 122;
+    ctx.clearRect(0, 0, 480, 250);
+    const rad = Math.PI / 180;
+    function project(lo, la) {
+      const a = (lo - angle) * rad, b = la * rad, c = tilt * rad;
+      const x = Math.cos(b) * Math.sin(a), z = Math.cos(b) * Math.cos(a), y = Math.sin(b);
+      return [cx + x * R, cy - (y * Math.cos(c) - z * Math.sin(c)) * R, z * Math.cos(c) + y * Math.sin(c)];
+    }
+    function drawLine(points, color, width = 1) {
+      ctx.beginPath();
+      let pen = false;
+      for (const [lo, la] of points) {
+        const [x, y, z] = project(lo, la);
+        if (z < 0) { pen = false; continue; }
+        if (!pen) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+        pen = true;
+      }
+      ctx.strokeStyle = color; ctx.lineWidth = width; ctx.stroke();
+    }
+    const glow = ctx.createRadialGradient(cx, cy, 5, cx, cy, 115);
+    glow.addColorStop(0, '#17394728'); glow.addColorStop(0.8, '#17394712'); glow.addColorStop(1, '#17394700');
+    ctx.fillStyle = glow; ctx.fillRect(110, 0, 260, 250);
+
+    for (let la = -60; la <= 60; la += 30) drawLine(Array.from({ length: 181 }, (_, i) => [-180 + i * 2, la]), '#72bddb38');
+    for (let lo = -180; lo < 180; lo += 30) drawLine(Array.from({ length: 91 }, (_, i) => [lo, -90 + i * 2]), '#72bddb38');
+    for (const poly of VZ_GEO_LAND) {
+      const pts = [];
+      for (let i = 0; i < poly.length - 2; i += 2) {
+        const n = Math.max(1, Math.ceil(Math.hypot(poly[i + 2] - poly[i], poly[i + 3] - poly[i + 1]) / 2));
+        for (let j = 0; j <= n; j++) pts.push([poly[i] + (poly[i + 2] - poly[i]) * j / n, poly[i + 1] + (poly[i + 3] - poly[i + 1]) * j / n]);
+      }
+      drawLine(pts, '#9bddeb9c', 1.1);
+    }
+    ctx.strokeStyle = '#83d7ef66'; ctx.lineWidth = 1; ctx.beginPath(); ctx.arc(cx, cy, R + 1, 0, Math.PI * 2); ctx.stroke();
+    ctx.save(); ctx.translate(cx, cy); ctx.rotate(-0.25); ctx.strokeStyle = '#d8b47d55'; ctx.beginPath(); ctx.ellipse(0, 0, 117, 30, 0, 0, Math.PI * 2); ctx.stroke(); ctx.restore();
+    for (let a = 0; a < 360; a += 10) {
+      const r = a % 30 === 0 ? 104 : 101;
+      ctx.beginPath(); ctx.moveTo(cx + Math.cos(a * rad) * 99, cy + Math.sin(a * rad) * 99);
+      ctx.lineTo(cx + Math.cos(a * rad) * r, cy + Math.sin(a * rad) * r);
+      ctx.strokeStyle = '#83c8df55'; ctx.stroke();
+    }
+    const [px, py, pz] = project(lon, lat);
+    if (pz > 0) {
+      const pulse = (t * 0.45) % 1;
+      ctx.strokeStyle = `rgba(237,198,133,${(1 - pulse) * 0.65})`;
+      ctx.beginPath(); ctx.arc(px, py, 5 + pulse * 17, 0, Math.PI * 2); ctx.stroke();
+      ctx.fillStyle = '#ffe1a5'; ctx.shadowColor = '#ffd28d'; ctx.shadowBlur = 9;
+      ctx.beginPath(); ctx.arc(px, py, 3, 0, Math.PI * 2); ctx.fill(); ctx.shadowBlur = 0;
+      ctx.strokeStyle = '#e3c18a99'; ctx.beginPath(); ctx.moveTo(px + 7, py); ctx.lineTo(px + 24, py - 16); ctx.lineTo(px + 56, py - 16); ctx.stroke();
+    }
+    ctx.fillStyle = '#7399ab'; ctx.font = '9px monospace';
+    ctx.fillText('N', 237, 11); ctx.fillText('GEO / HQ ANCHOR', 12, 236);
+    ctx.fillStyle = '#c4ad87'; ctx.fillText('REFERENCE', 392, 236);
+  }
+  vizorGlobeRaf = requestAnimationFrame(draw);
+}
+
+function startVizorLiveTickers() {
+  if (!vizorClockTimer) {
+    vizorClockTimer = setInterval(() => {
+      const el = document.getElementById('vzClockText');
+      if (!el) return;
+      el.textContent = new Date().toLocaleTimeString('zh-CN', { hourCycle: 'h23', hour: '2-digit', minute: '2-digit', second: '2-digit' });
+    }, 1000);
+  }
+  if (!vizorStreamTimer) {
+    vizorStreamTimer = setInterval(() => {
+      const logEl = document.getElementById('vzStreamLog');
+      if (!logEl) return;
+      const wfTime = calcWorkflowTiming(state.workflows.wf_contract);
+      const qcAvg = calcEmpQcAvg('u_emp');
+      const loadJitter = +(state.rolesCatalog.r_compliance.workloadIndex + (Math.random() - 0.5) * 0.04).toFixed(2);
+      const at = new Date().toLocaleTimeString('zh-CN', { hour12: false });
+      state.hrStreamRows.unshift({ at, load: loadJitter, idle: wfTime.idlePct, qc: qcAvg });
+      if (state.hrStreamRows.length > 7) state.hrStreamRows.length = 7;
+      logEl.innerHTML = state.hrStreamRows.map((r, i) => `
+        <div class="vz-stream-row" style="opacity:${Math.max(0.36, 1 - i * 0.1).toFixed(2)}">
+          <time>${r.at}</time>
+          <span>${r.load.toFixed(2)}</span>
+          <span>${r.idle}%</span>
+          <span>${r.qc.toFixed(1)}</span>
+        </div>
+      `).join('');
+    }, 2500);
+  }
+}
+
+function toggleVizorGeoCoords() {
+  if (vizorGlobeMotion.suppressClick) { vizorGlobeMotion.suppressClick = false; return; }
+  state.ui.hrGeoExpanded = !state.ui.hrGeoExpanded;
+  renderHrQaView(true);
+}
+
+function setHrQaView(v) {
+  state.ui.hrQaView = v;
+  state.ui.hrQaExpanded = (v === 'chat');
+  renderHrQaView(true);
+}
+
+function toggleHrQaExpand() {
+  state.ui.hrQaExpanded = !state.ui.hrQaExpanded;
+  state.ui.hrQaView = state.ui.hrQaExpanded ? 'chat' : 'workspace';
+  renderHrQaView(true);
+}
+
+function updateHrMemoryQuery(val) {
+  state.ui.hrMemoryQuery = val;
+  renderHrQaView(true);
+}
+
+function openHrMemorySession(id) {
+  const sess = state.hrSessions.find(s => s.id === id);
+  if (!sess) return;
+  state.ui.hrActiveSessionId = id;
+  if (sess.messages && sess.messages.length) {
+    state.hrMessages = sess.messages.map(m => ({ ...m }));
+  }
+  state.ui.hrQaView = 'chat';
+  state.ui.hrQaExpanded = true;
+  renderHrQaView(true);
+  showToast(`已载入会话记忆：${sess.tag}`, 'ok');
+}
+
+function askHrQuestion(q) {
+  const input = document.getElementById('vizorQaInput');
+  if (input) input.value = q;
+  submitHrQuestion();
+}
+
+function submitHrQuestion() {
+  const input = document.getElementById('vizorQaInput');
+  const q = (input?.value || '').trim();
+  if (!q) return;
+  input.value = '';
+
+  state.hrMessages.push({ role: 'user', text: q, table: null, card: null });
+  state.ui.hrQaExpanded = true;
+  state.ui.hrQaView = 'chat';
+  syncVizorSilkState('thinking');
+
+  let reply = '';
+  let table = null;
+  let card = null;
+  const rComp = state.rolesCatalog.r_compliance;
+  const wfTime = calcWorkflowTiming(state.workflows.wf_contract);
+  const emp = state.employees.u_emp;
+  const dwell = calcEmpDwellSummary(emp);
+
+  if (q.includes('负荷') || q.includes('过重') || q.includes('3D') || q.includes('岗位')) {
+    reply = `已检索全集团 4 个重点岗位实时负荷，其中「${rComp.name}」负荷指数 ${rComp.workloadIndex}（${rComp.workloadLevel}），同时挂载 ${rComp.concurrentFlows} 条流程、月均工时 ${rComp.actualHours}h。启用 AI 预审直通后负荷可降至 0.89。`;
+    table = [
+      ['岗位名称', '负荷指数', '并发流程', '月工时', 'AI 判定'],
+      ...Object.values(state.rolesCatalog).map(r => [r.name, String(r.workloadIndex), `${r.concurrentFlows} 条`, `${r.actualHours}h`, r.workloadLevel])
+    ];
+    card = { tag: '岗位负荷分析', summary: `${rComp.name} · 负荷 ${rComp.workloadIndex}（${rComp.workloadLevel}）`, menu: 'roles', btnLabel: '查看 3D 岗位图' };
+  } else if (q.includes('流程') || q.includes('空转') || q.includes('工作流') || q.includes('瓶颈')) {
+    reply = `「采购合同合规评审流程」当前纯作业耗时 ${wfTime.workTotal}h，节点间等待空转 ${wfTime.waitTotal}h（空转率 ${wfTime.idlePct}%）。核心瓶颈在合规审查→法务复核与法务→财务串行等待，建议改为并行终审。`;
+    table = [
+      ['流转边', '等待耗时', '识别状态'],
+      ...state.workflows.wf_contract.edges.map(e => {
+        const fn = state.workflows.wf_contract.nodes.find(n => n.key === e.from)?.name || e.from;
+        const tn = state.workflows.wf_contract.nodes.find(n => n.key === e.to)?.name || e.to;
+        return [`${fn} → ${tn}`, `${e.waitH}h`, e.bottleneck ? '空转瓶颈' : '正常'];
+      })
+    ];
+    card = { tag: '工作流过程诊断', summary: `总周期 ${wfTime.total}h · 等待空转占比 ${wfTime.idlePct}%`, menu: 'workflow', btnLabel: '前往工作流优化' };
+  } else if (q.includes('OKR') || q.includes('okr') || q.includes('质检') || q.includes('滞留') || q.includes('考核')) {
+    reply = `林致远本周期交付物 AI 质检均分 ${calcEmpQcAvg('u_emp')} / 10；原始平均滞留 ${dwell.rawAvg} 天，因同期平均并发 ${dwell.concAvg} 项任务，并发修正后有效滞留为 ${dwell.adjAvg} 天（效率优良），当前上级评定档位 ${emp.review.grade}。`;
+    table = [
+      ['关联流程', '节点', '原始滞留', '并发数', '并发修正滞留'],
+      ...emp.dwellItems.map(d => [d.wf, d.node, `${d.rawDays} 天`, `${d.concurrency} 项`, `${calcAdjDwell(d.rawDays, d.concurrency)} 天`])
+    ];
+    card = { tag: 'OKR 与能力评定', summary: `AI 质检 ${calcEmpQcAvg('u_emp')} · 并发修正滞留 ${dwell.adjAvg} 天 · 档位 ${emp.review.grade}`, menu: 'okr', btnLabel: '进入 OKR 评定' };
+  } else if (q.includes('MBTI') || q.includes('雷达') || q.includes('培养') || q.includes('短板') || q.includes('培训')) {
+    const gInfo = MBTI_MAP[getMbtiGroup(emp.mbti)];
+    const target = rComp.capabilityTarget;
+    reply = `林致远 MBTI 为 ${emp.mbti}（${MBTI_TITLES[emp.mbti]}），6 维能力雷达与岗位标准匹配度 ${calcMatchRate(emp.radarScores, target)}%，优先补齐「AI 工具协同」与「跨部协同」，推荐采用「${gInfo.style}」模式完成待修实战课。`;
+    table = [
+      ['能力维度', '当前分', '岗位标准', '差值'],
+      ...SKILL_DIMS.map(d => [d.label, String(emp.radarScores[d.key]), String(target[d.key]), `${emp.radarScores[d.key] - target[d.key]}`])
+    ];
+    card = { tag: '能力雷达与培养', summary: `${emp.mbti} · 匹配度 ${calcMatchRate(emp.radarScores, target)}% · 待修 ${emp.trainings.filter(t => t.status !== 'COMPLETED').length} 项`, menu: 'growth', btnLabel: '查看能力雷达' };
+  } else {
+    reply = `已检索当前权限域（${getCurrentRoleRbac().scope}）内的岗位说明书、工作流耗时、AI 质检与培训档案：合同合规岗当前负荷 ${rComp.workloadIndex}，交付物均分 ${calcEmpQcAvg('u_emp')}，可点击下方直达对应业务模块查看详情。`;
+    card = { tag: '综合人力洞察', summary: `在线连接器 ${state.connectors.length} 个 · 质检均分 ${calcEmpQcAvg('u_emp')}`, menu: 'deliverables', btnLabel: '查看质检台账' };
+  }
+
+  state.hrMessages.push({ role: 'ai', text: reply, table, card });
+  renderHrQaView(true);
+  setTimeout(() => syncVizorSilkState('speaking'), 120);
+  setTimeout(() => syncVizorSilkState('idle'), 1400);
+}
+
+function renderAll() {
+  if (graph3DAnim) { cancelAnimationFrame(graph3DAnim); graph3DAnim = null; }
+  const pageBar = document.getElementById('pageBar');
+  const pageContent = document.getElementById('pageContent');
+  if (state.ui.activeMenu !== 'hr_qa') {
+    cleanupVizorTimers();
+    if (pageBar) pageBar.style.display = '';
+    if (pageContent) { pageContent.style.overflow = ''; pageContent.style.padding = ''; }
+  }
+
+  renderAccountArea();
+  renderSidebar();
+  const m = state.ui.activeMenu;
+  if (m === 'hr_qa') renderHrQaView(false);
+  else if (m === 'strategy') renderStrategyView();
+  else if (m === 'workflow') renderWorkflowView();
+  else if (m === 'roles') renderRolesView();
+  else if (m === 'deliverables') renderDeliverablesView();
+  else if (m === 'okr') renderOkrView();
+  else if (m === 'growth') renderGrowthView();
+  else if (m === 'connector') renderConnectorView();
+  else if (m === 'iam') renderIamView();
+}
+
+renderAll();
+</script>
+</body>
+</html>
